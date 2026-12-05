@@ -313,6 +313,64 @@ main { flex: 1; }
 }
 .page-head .section-lead { margin-bottom: 0; }
 
+/* ---- blog note rows (date + title) ---- */
+.note-list { display: grid; gap: 0.5rem; }
+.note-row {
+  display: flex; flex-direction: column; gap: 0.25rem;
+  padding: 0.25rem 0;
+  min-height: 44px;
+  justify-content: center;
+}
+.note-date {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.note-title { color: #e5e7eb; transition: color 200ms ease; }
+.note-row:hover .note-title { color: var(--accent); }
+@media (min-width: 640px) {
+  .note-row { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 1rem; }
+  .note-date { width: 7rem; flex: none; }
+}
+
+/* ---- blog article ---- */
+.article-main { max-width: 52ch; }
+.article-header { margin-bottom: 2rem; }
+.article-kicker {
+  display: flex; align-items: center;
+  margin: 0 0 0.75rem;
+  color: var(--muted); font-size: 0.875rem;
+}
+.article-header h1 {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.article-header > p { margin: 0 0 0.75rem; color: var(--body); text-wrap: pretty; }
+.article-meta { color: var(--muted); font-size: 0.875rem; }
+.article-main section { margin-block: 1.75rem; }
+.article-main section h2 {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  font-size: 1.25rem; font-weight: 600;
+}
+.article-main section p { margin: 0.5rem 0; text-wrap: pretty; }
+.article-main strong { color: var(--text); font-weight: 600; }
+.prose-list { margin: 0.5rem 0; padding-inline-start: 1.25rem; display: grid; gap: 0.5rem; }
+.prose-list li::marker { color: var(--accent); }
+.prose-list li { text-wrap: pretty; }
+.article-main a { color: var(--accent); }
+.article-main a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.ref-list { margin: 0.5rem 0; padding-inline-start: 1.25rem; display: grid; gap: 0.75rem; font-size: 0.9rem; }
+.ref-list li::marker { color: var(--muted); }
+.article-back { font-size: 0.875rem; }
+.article-back a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.article-back a:hover { color: var(--accent); }
+
 /* ---- 404 ---- */
 .not-found { text-align: center; padding-block: 4rem; }
 .not-found .not-found-code {

@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { posts } from "../data/posts";
+---
+<BaseLayout
+  title="Blog · Sajad"
+  description="Writing by Sajad, starting with college seminar notes on neurosymbolic AI in military systems."
+  page="blog"
+  canonical="https://sajadxdp0.github.io/blog.html"
+>
+  <main id="main" tabindex="-1">
+    <header class="page-head">
+      <h1><span class="accent-star" aria-hidden="true">*</span>blog</h1>
+      <p class="section-lead">seminar notes and things i am still thinking about. starting small.</p>
+    </header>
+    <section class="section" aria-label="Blog posts">
+      <div class="note-list">
+        {posts.map((post) => (
+          <a class="note-row" href={post.href}>
+            <span class="note-date"><time datetime={post.dateISO}>{post.date}</time></span>
+            <span class="note-title">{post.title.toLowerCase()}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

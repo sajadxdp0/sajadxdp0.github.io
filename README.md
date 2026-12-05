@@ -4,12 +4,14 @@ Personal portfolio at <https://sajadxdp0.github.io/>. Built with Astro and deplo
 
 ## Site
 
-- `src/pages/index.astro`: home page with hero, featured projects, and elsewhere links
+- `src/pages/index.astro`: home page with hero, featured projects, blog, and elsewhere links
 - `src/pages/projects.astro`: project list at `/projects.html`
+- `src/pages/blog.astro`: blog index at `/blog.html`
+- `src/pages/blog/neurosymbolic-ai-in-military-systems.astro`: seminar blog post on neurosymbolic AI in military systems
 - `src/pages/contact.astro`: email, GitHub, and X
 - `src/pages/404.astro`: not-found page
 
-Project descriptions and links live in `src/data/projects.ts` and render through `src/components/ProjectRows.astro`. The layout follows the nexxel.dev reference (bracket-key navigation, a large name hero, `*` section headers with an orange accent, and hover project cards) adapted to Sajad's own projects and links. There is no work-history or blog section because none was claimed. The site still ships no client-side JavaScript.
+Project data lives in `src/data/projects.ts` and blog post metadata in `src/data/posts.ts`. The layout follows the nexxel.dev reference (bracket-key navigation, a large name hero, `*` section headers with an orange accent, and hover project cards) adapted to Sajad's own projects and links. There is no work-history section because none was claimed. The site still ships no client-side JavaScript.
 
 ## Contact
 

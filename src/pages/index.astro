@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectRows from "../components/ProjectRows.astro";
 import { featuredProjects } from "../data/projects";
+import { posts } from "../data/posts";
 ---
 <BaseLayout
   title="Sajad · Software Engineer"
@@ -24,6 +25,23 @@ import { featuredProjects } from "../data/projects";
         </a>
       </div>
       <ProjectRows items={featuredProjects} />
+    </section>
+
+    <section class="section" aria-labelledby="blog-heading">
+      <div class="section-head">
+        <h2 id="blog-heading"><span class="accent-star" aria-hidden="true">*</span>blog</h2>
+        <a class="section-all" href="/blog.html">all posts
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+        </a>
+      </div>
+      <div class="note-list">
+        {posts.map((post) => (
+          <a class="note-row" href={post.href}>
+            <span class="note-date"><time datetime={post.dateISO}>{post.date}</time></span>
+            <span class="note-title">{post.title.toLowerCase()}</span>
+          </a>
+        ))}
+      </div>
     </section>
 
     <section class="section" aria-labelledby="elsewhere-heading">

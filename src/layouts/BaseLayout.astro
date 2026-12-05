@@ -3,7 +3,7 @@ import "../styles/portfolio.css";
 interface Props {
   title: string;
   description: string;
-  page: "about" | "projects" | "contact" | null;
+  page: "about" | "blog" | "projects" | "contact" | null;
   canonical: string;
   noindex?: boolean;
 }
@@ -69,6 +69,7 @@ const ogImage = new URL("/og.png", site).href;
       <header class="site-header">
         <nav class="site-nav" aria-label="Primary">
           <a href="/" aria-current={page === "about" ? "page" : undefined}><span class="nav-key" aria-hidden="true">[h]&nbsp;</span>home</a>
+          <a href="/blog.html" aria-current={page === "blog" ? "page" : undefined}><span class="nav-key" aria-hidden="true">[b]&nbsp;</span>blog</a>
           <a href="/projects.html" aria-current={page === "projects" ? "page" : undefined}><span class="nav-key" aria-hidden="true">[p]&nbsp;</span>projects</a>
           <a href="/contact.html" aria-current={page === "contact" ? "page" : undefined}><span class="nav-key" aria-hidden="true">[c]&nbsp;</span>contact</a>
         </nav>
