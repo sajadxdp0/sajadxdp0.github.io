@@ -17,8 +17,8 @@
   --bg: #000;
   --text: #fff;
   --body: #d1d5dc;        /* gray-300 */
-  --muted: #6a7282;       /* gray-500 */
-  --faint: #4a5565;       /* gray-600 */
+  --muted: #7d8696;       /* 5.7:1 on black, passes WCAG AA for small text */
+  --faint: #75808f;       /* 5.2:1 on black, passes WCAG AA for small text */
   --line: #262626;        /* neutral-800 */
   --hover-bg: rgb(23 23 23 / 50%); /* neutral-900/50 */
   --accent: #ff6b35;
@@ -315,7 +315,7 @@ main { flex: 1; }
 
 /* ---- 404 ---- */
 .not-found { text-align: center; padding-block: 4rem; }
-.not-found-code {
+.not-found .not-found-code {
   margin: 0 0 1rem;
   color: var(--accent);
   font-size: clamp(3.5rem, 12vw, 5rem);
