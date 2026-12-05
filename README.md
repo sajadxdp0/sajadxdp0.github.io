@@ -4,13 +4,13 @@ Personal portfolio at <https://sajadxdp0.github.io/>. Built with Astro and deplo
 
 ## Site
 
-- `src/pages/index.astro` — short introduction
+- `src/pages/index.astro` — home page: hero, featured projects, notes, and elsewhere links
 - `src/pages/projects.astro` — project list at `/projects.html`
 - `src/pages/contact.astro` — email, GitHub, and X
 - `src/pages/freightpilot-ai.astro` — FreightPilot AI project notes
 - `src/pages/404.astro` — not-found page
 
-Project descriptions and links live in `src/components/ProjectRows.astro`. The home page is introduction-only.
+Project descriptions and links live in `src/data/projects.ts` and render through `src/components/ProjectRows.astro`. The layout follows the nexxel.dev reference — bracket-key navigation, a large name hero, `*` section headers with an orange accent, and hover project cards — adapted to Sajad's own projects and links. There is no work-history or blog section because none was claimed; the FreightPilot notes stand in as the notes section. The site still ships no client-side JavaScript.
 
 ## Contact
 

@@ -9,7 +9,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   canonical="https://sajadxdp0.github.io/projects.html"
 >
   <main id="main" tabindex="-1">
-    <h1>Projects</h1>
-    <ProjectRows />
+    <header class="page-head">
+      <h1><span class="accent-star" aria-hidden="true">*</span>projects</h1>
+      <p class="section-lead">here are some of the projects i've worked on — browsers, terminals, databases, hiring, and applied ai tools.</p>
+    </header>
+    <section class="section" aria-label="All projects">
+      <ProjectRows showTags={true} />
+    </section>
   </main>
 </BaseLayout>

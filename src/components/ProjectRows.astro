@@ -1,65 +1,30 @@
 ---
-const projects = [
-  {
-    name: "Osmium Android",
-    href: "https://github.com/sajadxdp0/osmium-android",
-    description: "A Rust-first Android browser with Material 3 Expressive and Mozilla GeckoView.",
-    links: [{ label: "Latest release", href: "https://github.com/sajadxdp0/osmium-android/releases/latest" }],
-  },
-  {
-    name: "Keepsake",
-    href: "https://github.com/sajadxdp0/keepsake",
-    description: "A browser-based image editor for adding styled names and exporting full-resolution PNGs.",
-    links: [{ label: "Live site", href: "https://buildathon-keepsake.vercel.app" }],
-  },
-  {
-    name: "FreightPilot AI",
-    href: "https://github.com/sajadxdp0/FreightPilot-AI",
-    description: "A sandbox prototype exploring evidence-grounded freight booking assistance.",
-    links: [{ label: "Project notes", href: "/freightpilot-ai.html" }],
-  },
-  {
-    name: "Tuxport",
-    href: "https://github.com/sajadxdp0/tuxport",
-    description: "A high-performance Linux terminal for Android with Alpine Linux bundled and no root required.",
-    links: [{ label: "Website", href: "https://sajadxdp0.github.io/tuxport/" }],
-  },
-  {
-    name: "HookFlow",
-    href: "https://github.com/sajadxdp0/hookflow",
-    description: "Persist-first webhook delivery with signed payloads, retries, idempotency, and a dead-letter queue.",
-  },
-  {
-    name: "Lexora",
-    href: "https://github.com/sajadxdp0/lexora-ai",
-    description: "Document Q&A with cited sources, per-user retrieval, and streaming answers.",
-  },
-  {
-    name: "neuDB",
-    href: "https://github.com/sajadxdp0/neudb",
-    description: "Embedded Python database with JSON tables, atomic writes, and semantic search.",
-    links: [
-      { label: "PyPI", href: "https://pypi.org/project/neudb/" },
-      { label: "Website", href: "https://sajadxdp0.github.io/neudb/" },
-    ],
-  },
-  {
-    name: "EsenceLab",
-    href: "https://github.com/sajadxdp0/esencelab",
-    description: "Hiring platform with resume parsing, skill matching, and recruiter shortlists.",
-    links: [{ label: "Live site", href: "https://esencelab.vercel.app" }],
-  },
-];
+import { projects as allProjects, type Project } from "../data/projects";
 
+interface Props {
+  items?: Project[];
+  showTags?: boolean;
+}
+
+const { items = allProjects, showTags = false } = Astro.props;
 ---
-<ul class="project-list">
-  {projects.map((project) => (
-    <li>
-      <a class="project-name" href={project.href}>{project.name}</a>
-      <p>{project.description}</p>
-      {project.links?.map((link) => (
-        <p class="project-extra"><a href={link.href}>{link.label}</a></p>
-      ))}
-    </li>
+<div class="card-list">
+  {items.map((project) => (
+    <article class="card">
+      <a class="card-main" href={project.href} {...(project.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        <span class="card-text">
+          <span class="card-title">{project.name}</span>
+          <span class="card-meta">{project.meta}</span>
+          <span class="card-desc">{project.description}</span>
+        </span>
+        <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+      </a>
+      {showTags && <p class="tag-row" aria-label="Technologies">{project.tags.map((tag) => <span class="tag">{tag}</span>)}</p>}
+      {project.links && (
+        <p class="card-links">
+          {project.links.map((link) => <a href={link.href} {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{link.label} <span aria-hidden="true">↗</span></a>)}
+        </p>
+      )}
+    </article>
   ))}
-</ul>
+</div>
