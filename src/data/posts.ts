@@ -10,8 +10,8 @@ export const posts: Post[] = [
   {
     title: "Neurosymbolic AI in Military Systems",
     href: "/blog/neurosymbolic-ai-in-military-systems.html",
-    date: "dec 5, 2026",
-    dateISO: "2026-12-05",
+    date: "mar 2026",
+    dateISO: "2026-03-01",
     description:
       "My college seminar topic. Why the military needs AI that can explain itself, and what happens when neural networks meet rules, logic, and human judgment.",
   },
