@@ -4,8 +4,8 @@ import ProjectRows from "../components/ProjectRows.astro";
 import { featuredProjects } from "../data/projects";
 ---
 <BaseLayout
-  title="Sajad — Software Engineer"
-  description="I'm Sajad, a software engineer building useful tools across backend systems, data, and applied AI."
+  title="Sajad · Software Engineer"
+  description="I'm Sajad, a software engineer. I build small, useful tools across backend systems, data, and applied AI."
   page="about"
   canonical="https://sajadxdp0.github.io/"
 >
@@ -13,7 +13,7 @@ import { featuredProjects } from "../data/projects";
     <header class="hero">
       <h1>sajad</h1>
       <p class="hero-sub">software engineer · backend, data &amp; applied ai</p>
-      <p class="hero-body">i build cool things with code — turning complicated problems into simple, useful tools across backend systems, data, and applied ai.</p>
+      <p class="hero-body">i build cool things with code. usually that means taking a messy problem and turning it into something small and useful, mostly somewhere around backend systems, data, and applied ai.</p>
     </header>
 
     <section class="section" aria-labelledby="projects-heading">
@@ -24,18 +24,6 @@ import { featuredProjects } from "../data/projects";
         </a>
       </div>
       <ProjectRows items={featuredProjects} />
-    </section>
-
-    <section class="section" aria-labelledby="notes-heading">
-      <div class="section-head">
-        <h2 id="notes-heading"><span class="accent-star" aria-hidden="true">*</span>notes</h2>
-      </div>
-      <div class="note-list">
-        <a class="note-row" href="/freightpilot-ai.html">
-          <span class="note-date">project notes</span>
-          <span class="note-title">freightpilot ai: building a safer freight-booking sandbox</span>
-        </a>
-      </div>
     </section>
 
     <section class="section" aria-labelledby="elsewhere-heading">

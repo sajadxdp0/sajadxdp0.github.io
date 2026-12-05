@@ -6,13 +6,12 @@ Built with Astro, HTML, and CSS. Astro renders each page at build time. The site
 
 ## Pages
 
-- `src/pages/index.astro` — single-page home in the nexxel.dev style: hero, featured projects, notes, and elsewhere links.
-- `src/pages/projects.astro` — complete project list with technology tags.
-- `src/pages/contact.astro` — email, GitHub, and X as elsewhere rows.
-- `src/pages/freightpilot-ai.astro` — FreightPilot AI project notes.
-- `src/pages/404.astro` — no-index not-found page.
+- `src/pages/index.astro`: single-page home in the nexxel.dev style with hero, featured projects, and elsewhere links.
+- `src/pages/projects.astro`: complete project list with technology tags.
+- `src/pages/contact.astro`: email, GitHub, and X as elsewhere rows.
+- `src/pages/404.astro`: no-index not-found page.
 
-Project data lives in `src/data/projects.ts` (name, link, meta line, description, tags, extra links, and a `featured` flag for the home page). `src/components/ProjectRows.astro` renders it as hover cards. `src/layouts/BaseLayout.astro` defines shared metadata, the `[h]`/`[p]`/`[c]` bracket navigation, the Cloud Drift backdrop, and the footer. The design uses a 56rem mono column, `*` section headers, an orange `#ff6b35` accent, and CSS-only fade animations — still no client-side JavaScript.
+Project data lives in `src/data/projects.ts` (name, link, meta line, description, tags, extra links, and a `featured` flag for the home page). `src/components/ProjectRows.astro` renders it as hover cards. `src/layouts/BaseLayout.astro` defines shared metadata, the `[h]`/`[p]`/`[c]` bracket navigation, the Cloud Drift backdrop, and the footer. The design uses a 56rem mono column, `*` section headers, an orange `#ff6b35` accent, and CSS-only fade animations. Still no client-side JavaScript.
 
 ## Wallpaper
 

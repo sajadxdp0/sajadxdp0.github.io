@@ -21,7 +21,7 @@ export const projects: Project[] = [
     href: "https://github.com/sajadxdp0/osmium-android",
     meta: "creator · android browser",
     description:
-      "A privacy-minded Android browser with a Material 3 Expressive interface, a Rust-owned browser core, and Mozilla GeckoView.",
+      "an android browser i've been building for a while now. rust handles the browser logic, GeckoView renders the pages, and the ui is all material 3 expressive. no account, no feed, just a browser.",
     tags: ["rust", "kotlin", "gecko view", "android"],
     links: [
       { label: "Latest release", href: "https://github.com/sajadxdp0/osmium-android/releases/latest" },
@@ -29,21 +29,11 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    name: "FreightPilot AI",
-    href: "https://github.com/sajadxdp0/FreightPilot-AI",
-    meta: "creator · applied ai sandbox",
-    description:
-      "A local, human-supervised freight-booking sandbox with evidence-linked fields, deterministic validation, and second-person approval.",
-    tags: ["python", "fastapi", "sqlite", "playwright"],
-    links: [{ label: "Project notes", href: "/freightpilot-ai.html" }],
-    featured: true,
-  },
-  {
     name: "neuDB",
     href: "https://github.com/sajadxdp0/neudb",
     meta: "creator · embedded database",
     description:
-      "Inspectable embedded Python storage with atomic JSON tables, text search, and vector search.",
+      "a tiny embedded database for python. your tables are just json files you can actually read with cat, writes happen atomically, and it searches both text and vectors.",
     tags: ["python"],
     links: [
       { label: "PyPI", href: "https://pypi.org/project/neudb/" },
@@ -56,16 +46,17 @@ export const projects: Project[] = [
     href: "https://github.com/sajadxdp0/keepsake",
     meta: "creator · image editor",
     description:
-      "A browser-based image editor for adding styled names to an image and exporting a full-resolution PNG.",
+      "a little image editor that runs in your browser. drop in a photo, put a name on it in whatever style you like, then download a full size png. your original file never gets changed.",
     tags: ["typescript", "astro", "react"],
     links: [{ label: "Live site", href: "https://buildathon-keepsake.vercel.app" }],
+    featured: true,
   },
   {
     name: "Tuxport",
     href: "https://github.com/sajadxdp0/tuxport",
     meta: "creator · linux terminal for android",
     description:
-      "A high-performance Linux terminal for Android with Alpine Linux bundled and no root required.",
+      "a proper linux terminal right on your android phone. alpine linux is bundled inside the app, so there is no rooting and no setup. you open it and start typing.",
     tags: ["rust", "android", "alpine linux"],
     links: [{ label: "Website", href: "https://sajadxdp0.github.io/tuxport/" }],
     featured: true,
@@ -75,7 +66,7 @@ export const projects: Project[] = [
     href: "https://github.com/sajadxdp0/hookflow",
     meta: "creator · webhook delivery",
     description:
-      "Persist-first webhook delivery with signed payloads, retries, idempotency, and a dead-letter queue.",
+      "webhook delivery for apps that cannot afford to lose an event. it saves everything to the database first, then sends signed payloads with retries, and anything that keeps failing ends up in a dead letter queue you can replay.",
     tags: ["python", "fastapi", "postgresql", "redis"],
   },
   {
@@ -83,7 +74,7 @@ export const projects: Project[] = [
     href: "https://github.com/sajadxdp0/lexora-ai",
     meta: "creator · document q&a",
     description:
-      "Document Q&A with cited sources, per-user retrieval, and streaming answers.",
+      "upload your documents and ask questions about them. you get an answer with the sources it used right next to it, and everything is kept separate per user.",
     tags: ["python", "fastapi", "faiss", "openai"],
   },
   {
@@ -91,7 +82,7 @@ export const projects: Project[] = [
     href: "https://github.com/sajadxdp0/esencelab",
     meta: "creator · hiring platform",
     description:
-      "Hiring platform with resume parsing, deterministic skill matching, and recruiter shortlists.",
+      "a hiring platform built as three small services. it reads pdf resumes, scores how well people match a job, and hands recruiters a shortlist with the reasons spelled out.",
     tags: ["next.js", "express", "fastapi", "postgresql"],
     links: [{ label: "Live site", href: "https://esencelab.vercel.app" }],
   },
