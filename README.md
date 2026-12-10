@@ -11,7 +11,7 @@ Personal portfolio at <https://sajadxdp0.github.io/>. Built with Astro and deplo
 - `src/pages/contact.astro`: email, GitHub, and X
 - `src/pages/404.astro`: not-found page
 
-Project data lives in `src/data/projects.ts` and blog post metadata in `src/data/posts.ts`. The layout follows the nexxel.dev reference (bracket-key navigation, a large name hero, `*` section headers with an orange accent, and hover project cards) adapted to Sajad's own projects and links. There is no work-history section because none was claimed. The site still ships no client-side JavaScript.
+Project data lives in `src/data/projects.ts`, blog post metadata in `src/data/posts.ts`, and contact/social links in `src/data/socials.ts`. Shared building blocks live in `src/components/` (`ProjectRows`, `PostRows`, `SectionHead`, `ElsewhereLinks`, `ArrowUpRight`). The layout follows the nexxel.dev reference (bracket-key navigation, a large name hero, `*` section headers with an orange accent, and hover project cards) adapted to Sajad's own projects and links. There is no work-history section because none was claimed. The site still ships no client-side JavaScript.
 
 ## Contact
 

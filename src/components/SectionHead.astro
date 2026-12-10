@@ -1,0 +1,18 @@
+---
+import ArrowUpRight from "./ArrowUpRight.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { id, title, href, linkLabel } = Astro.props;
+---
+<div class="section-head">
+  <h2 id={id}><span class="accent-star" aria-hidden="true">*</span>{title}</h2>
+  {href && linkLabel && (
+    <a class="section-all" href={href}>{linkLabel}<ArrowUpRight /></a>
+  )}
+</div>

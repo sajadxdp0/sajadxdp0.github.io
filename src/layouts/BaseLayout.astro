@@ -10,6 +10,12 @@ interface Props {
 
 const { title, description, page, canonical, noindex = false } = Astro.props;
 const currentYear = new Date().getFullYear();
+const navItems = [
+  { key: "h", label: "home", href: "/", page: "about" },
+  { key: "b", label: "blog", href: "/blog.html", page: "blog" },
+  { key: "p", label: "projects", href: "/projects.html", page: "projects" },
+  { key: "c", label: "contact", href: "/contact.html", page: "contact" },
+] as const;
 const site = Astro.site ?? new URL("https://sajadxdp0.github.io");
 const ogImage = new URL("/og.png", site).href;
 ---
@@ -68,15 +74,14 @@ const ogImage = new URL("/og.png", site).href;
     <div class="page">
       <header class="site-header">
         <nav class="site-nav" aria-label="Primary">
-          <a href="/" aria-current={page === "about" ? "page" : undefined}><span class="nav-key" aria-hidden="true">[h]&nbsp;</span>home</a>
-          <a href="/blog.html" aria-current={page === "blog" ? "page" : undefined}><span class="nav-key" aria-hidden="true">[b]&nbsp;</span>blog</a>
-          <a href="/projects.html" aria-current={page === "projects" ? "page" : undefined}><span class="nav-key" aria-hidden="true">[p]&nbsp;</span>projects</a>
-          <a href="/contact.html" aria-current={page === "contact" ? "page" : undefined}><span class="nav-key" aria-hidden="true">[c]&nbsp;</span>contact</a>
+          {navItems.map((item) => (
+            <a href={item.href} aria-current={page === item.page ? "page" : undefined}><span class="nav-key" aria-hidden="true">[{item.key}]&nbsp;</span>{item.label}</a>
+          ))}
         </nav>
       </header>
       <slot />
       <footer class="site-footer">
-        <p>&copy; <time>{currentYear}</time> sajad</p>
+        <p>&copy; <time datetime={currentYear}>{currentYear}</time> sajad</p>
       </footer>
     </div>
   </body>

@@ -1,0 +1,20 @@
+---
+import { posts as allPosts, type Post } from "../data/posts";
+
+interface Props {
+  items?: Post[];
+  /** Heading level for post titles. Use h3 under a section h2 (home), h2 under the page h1 (blog index). */
+  titleLevel?: "h2" | "h3";
+}
+
+const { items = allPosts, titleLevel = "h3" } = Astro.props;
+const Title = titleLevel;
+---
+<div class="note-list">
+  {items.map((post) => (
+    <a class="note-row" href={post.href}>
+      <span class="note-date"><time datetime={post.dateISO}>{post.date}</time></span>
+      <Title class="note-title">{post.title.toLowerCase()}</Title>
+    </a>
+  ))}
+</div>

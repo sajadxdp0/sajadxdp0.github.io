@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectRows from "../components/ProjectRows.astro";
+import PostRows from "../components/PostRows.astro";
+import SectionHead from "../components/SectionHead.astro";
+import ElsewhereLinks from "../components/ElsewhereLinks.astro";
 import { featuredProjects } from "../data/projects";
-import { posts } from "../data/posts";
 ---
 <BaseLayout
   title="Sajad · Software Engineer"
@@ -18,39 +20,18 @@ import { posts } from "../data/posts";
     </header>
 
     <section class="section" aria-labelledby="projects-heading">
-      <div class="section-head">
-        <h2 id="projects-heading"><span class="accent-star" aria-hidden="true">*</span>projects</h2>
-        <a class="section-all" href="/projects.html">all projects
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
-        </a>
-      </div>
-      <ProjectRows items={featuredProjects} />
+      <SectionHead id="projects-heading" title="projects" href="/projects.html" linkLabel="all projects" />
+      <ProjectRows items={featuredProjects} titleLevel="h3" />
     </section>
 
     <section class="section" aria-labelledby="blog-heading">
-      <div class="section-head">
-        <h2 id="blog-heading"><span class="accent-star" aria-hidden="true">*</span>blog</h2>
-        <a class="section-all" href="/blog.html">all posts
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
-        </a>
-      </div>
-      <div class="note-list">
-        {posts.map((post) => (
-          <a class="note-row" href={post.href}>
-            <span class="note-date"><time datetime={post.dateISO}>{post.date}</time></span>
-            <span class="note-title">{post.title.toLowerCase()}</span>
-          </a>
-        ))}
-      </div>
+      <SectionHead id="blog-heading" title="blog" href="/blog.html" linkLabel="all posts" />
+      <PostRows titleLevel="h3" />
     </section>
 
     <section class="section" aria-labelledby="elsewhere-heading">
       <h2 id="elsewhere-heading"><span class="accent-star" aria-hidden="true">*</span>elsewhere</h2>
-      <div class="elsewhere-links" style="margin-top:1.5rem">
-        <a href="mailto:abdullasajad01@gmail.com">email</a>
-        <a href="https://x.com/sajadxdp" target="_blank" rel="noopener noreferrer">x.com</a>
-        <a href="https://github.com/sajadxdp0" target="_blank" rel="noopener noreferrer">github</a>
-      </div>
+      <ElsewhereLinks />
     </section>
   </main>
 </BaseLayout>

@@ -1,28 +1,35 @@
 ---
+import ArrowUpRight from "./ArrowUpRight.astro";
 import { projects as allProjects, type Project } from "../data/projects";
 
 interface Props {
   items?: Project[];
   showTags?: boolean;
+  /** Heading level for project names. Use h3 under a section h2 (home), h2 under the page h1 (projects page). */
+  titleLevel?: "h2" | "h3";
 }
 
-const { items = allProjects, showTags = false } = Astro.props;
+const { items = allProjects, showTags = false, titleLevel = "h3" } = Astro.props;
+const Title = titleLevel;
+
+const externalAttrs = (href: string) =>
+  href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 ---
 <div class="card-list">
   {items.map((project) => (
     <article class="card">
-      <a class="card-main" href={project.href} {...(project.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      <a class="card-main" href={project.href} {...externalAttrs(project.href)}>
         <span class="card-text">
-          <span class="card-title">{project.name}</span>
+          <Title class="card-title">{project.name}</Title>
           <span class="card-meta">{project.meta}</span>
           <span class="card-desc">{project.description}</span>
         </span>
-        <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+        <ArrowUpRight className="card-arrow" />
       </a>
       {showTags && <p class="tag-row" aria-label="Technologies">{project.tags.map((tag) => <span class="tag">{tag}</span>)}</p>}
       {project.links && (
         <p class="card-links">
-          {project.links.map((link) => <a href={link.href} {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{link.label} <span aria-hidden="true">↗</span></a>)}
+          {project.links.map((link) => <a href={link.href} {...externalAttrs(link.href)}>{link.label} <span aria-hidden="true">↗</span></a>)}
         </p>
       )}
     </article>

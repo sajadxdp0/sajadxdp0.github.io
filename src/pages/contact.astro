@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ArrowUpRight from "../components/ArrowUpRight.astro";
+import { socials } from "../data/socials";
 ---
 <BaseLayout
   title="Contact · Sajad"
@@ -15,27 +17,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     <section class="section" aria-label="Contact">
       <div class="contact-rows">
-        <a class="contact-row" href="mailto:abdullasajad01@gmail.com">
-          <span class="card-text">
-            <span class="card-title">email</span>
-          </span>
-          <span class="contact-value">abdullasajad01@gmail.com</span>
-          <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
-        </a>
-        <a class="contact-row" href="https://github.com/sajadxdp0" target="_blank" rel="noopener noreferrer">
-          <span class="card-text">
-            <span class="card-title">github</span>
-          </span>
-          <span class="contact-value">@sajadxdp0</span>
-          <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
-        </a>
-        <a class="contact-row" href="https://x.com/sajadxdp" target="_blank" rel="noopener noreferrer" aria-label="X profile @sajadxdp">
-          <span class="card-text">
-            <span class="card-title">x.com</span>
-          </span>
-          <span class="contact-value">@sajadxdp</span>
-          <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
-        </a>
+        {socials.map((social) => (
+          <a
+            class="contact-row"
+            href={social.href}
+            {...(social.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            {...(social.ariaLabel ? { "aria-label": social.ariaLabel } : {})}
+          >
+            <span class="card-text">
+              <h2 class="card-title">{social.label}</h2>
+            </span>
+            <span class="contact-value">{social.value}</span>
+            <ArrowUpRight className="card-arrow" />
+          </a>
+        ))}
       </div>
     </section>
   </main>
