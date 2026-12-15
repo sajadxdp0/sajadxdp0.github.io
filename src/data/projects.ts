@@ -54,7 +54,9 @@ export const projects: Project[] = [
     description:
       "a proper linux terminal right on your android phone. alpine linux is bundled inside the app, so there is no rooting and no setup. you open it and start typing.",
     tags: ["rust", "android", "alpine linux"],
-    links: [{ label: "Website", href: "https://sajadxdp0.github.io/tuxport/" }],
+    links: [
+      { label: "Latest release", href: "https://github.com/sajadxdp0/tuxport/releases/latest" },
+    ],
     featured: true,
   },
   {
