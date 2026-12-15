@@ -35,9 +35,6 @@ export const projects: Project[] = [
     description:
       "a tiny embedded database for python. your tables are just json files you can actually read with cat, writes happen atomically, and it searches both text and vectors.",
     tags: ["python"],
-    links: [
-      { label: "Website", href: "https://sajadxdp0.github.io/neudb/" },
-    ],
     featured: true,
   },
   {
