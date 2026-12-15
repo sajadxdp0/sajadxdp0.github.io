@@ -36,7 +36,6 @@ export const projects: Project[] = [
       "a tiny embedded database for python. your tables are just json files you can actually read with cat, writes happen atomically, and it searches both text and vectors.",
     tags: ["python"],
     links: [
-      { label: "PyPI", href: "https://pypi.org/project/neudb/" },
       { label: "Website", href: "https://sajadxdp0.github.io/neudb/" },
     ],
     featured: true,
@@ -85,6 +84,14 @@ export const projects: Project[] = [
       "a hiring platform built as three small services. it reads pdf resumes, scores how well people match a job, and hands recruiters a shortlist with the reasons spelled out.",
     tags: ["next.js", "express", "fastapi", "postgresql"],
     links: [{ label: "Live site", href: "https://esencelab.vercel.app" }],
+  },
+  {
+    name: "CredLens AI",
+    href: "https://github.com/sajadxdp0/credlens-ai",
+    meta: "creator · credit-risk platform",
+    description:
+      "a credit memo assistant for loan officers. it scores an applicant with a calibrated model, pulls the relevant sections of the lender's credit policy, and drafts a memo where every citation points at a real passage. the officer still makes the call; the agent just does the paperwork.",
+    tags: ["python", "fastapi", "scikit-learn", "rag"],
   },
 ];
 
