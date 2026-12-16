@@ -22,7 +22,6 @@ import { socials } from "../data/socials";
             class="contact-row"
             href={social.href}
             {...(social.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            {...(social.ariaLabel ? { "aria-label": social.ariaLabel } : {})}
           >
             <span class="card-text">
               <h2 class="card-title">{social.label}</h2>

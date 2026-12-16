@@ -3,7 +3,6 @@ export interface Social {
   value: string;
   href: string;
   external: boolean;
-  ariaLabel?: string;
 }
 
 const email: Social = {
@@ -25,7 +24,6 @@ const x: Social = {
   value: "@sajadxdp",
   href: "https://x.com/sajadxdp",
   external: true,
-  ariaLabel: "X profile @sajadxdp",
 };
 
 /** Contact page order: email, github, x. */
