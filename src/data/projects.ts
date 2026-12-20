@@ -23,6 +23,16 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "CredLens AI",
+    href: "https://github.com/sajadxdp0/credlens-ai",
+    meta: "credit memo prototype",
+    description:
+      "Checks LLM drafts against a risk model's recommendation. The model is trained on synthetic loan data.",
+    links: [
+      { label: "Model card", href: "https://github.com/sajadxdp0/credlens-ai/blob/main/reports/MODEL_CARD.md" },
+    ],
+  },
+  {
     name: "HookFlow",
     href: "https://github.com/sajadxdp0/hookflow",
     meta: "webhook delivery",
@@ -41,16 +51,6 @@ export const projects: Project[] = [
     links: [
       { label: "APK release", href: "https://github.com/sajadxdp0/tuxport/releases/latest" },
       { label: "Screenshots", href: "https://github.com/sajadxdp0/tuxport#screenshots" },
-    ],
-  },
-  {
-    name: "CredLens AI",
-    href: "https://github.com/sajadxdp0/credlens-ai",
-    meta: "credit memo prototype",
-    description:
-      "Drafts memos with citations to credit policy. The scoring model is trained on synthetic loan data.",
-    links: [
-      { label: "Model card", href: "https://github.com/sajadxdp0/credlens-ai/blob/main/reports/MODEL_CARD.md" },
     ],
   },
   {
