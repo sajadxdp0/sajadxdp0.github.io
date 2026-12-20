@@ -1,20 +1,20 @@
 ---
 import ProjectRows from "../components/ProjectRows.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { projects } from "../data/projects";
 ---
 <BaseLayout
   title="Projects · Sajad"
-  description="Things I have built along the way: browsers, terminals, databases, hiring tools, and applied AI projects."
+  description="Android apps, backend systems, embedded storage, and document search projects by Sajad."
   page="projects"
   canonical="https://sajadxdp0.github.io/projects.html"
 >
   <main id="main" tabindex="-1">
     <header class="page-head">
       <h1><span class="accent-star" aria-hidden="true">*</span>projects</h1>
-      <p class="section-lead">a few things i've built and kept around. some are big, most are small, and every one of them taught me something.</p>
     </header>
     <section class="section" aria-label="All projects">
-      <ProjectRows showTags={true} titleLevel="h2" />
+      <ProjectRows items={projects} titleLevel="h2" />
     </section>
   </main>
 </BaseLayout>

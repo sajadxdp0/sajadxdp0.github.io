@@ -1,32 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectRows from "../components/ProjectRows.astro";
-import PostRows from "../components/PostRows.astro";
 import SectionHead from "../components/SectionHead.astro";
 import ElsewhereLinks from "../components/ElsewhereLinks.astro";
 import { featuredProjects } from "../data/projects";
 ---
 <BaseLayout
   title="Sajad · Software Engineer"
-  description="I'm Sajad, a software engineer. I build small, useful tools across backend systems, data, and applied AI."
+  description="Sajad builds Android apps, backend services, and document search tools."
   page="about"
   canonical="https://sajadxdp0.github.io/"
 >
   <main id="main" tabindex="-1">
     <header class="hero">
       <h1>sajad</h1>
-      <p class="hero-sub">software engineer · backend, data &amp; applied ai</p>
-      <p class="hero-body">i build cool things with code. usually that means taking a messy problem and turning it into something small and useful, mostly somewhere around backend systems, data, and applied ai.</p>
+      <p class="hero-sub">software engineer</p>
+      <p class="hero-body">I build Android apps, backend services, and document search tools.</p>
     </header>
 
     <section class="section" aria-labelledby="projects-heading">
-      <SectionHead id="projects-heading" title="projects" href="/projects.html" linkLabel="all projects" />
+      <SectionHead id="projects-heading" title="selected work" href="/projects.html" linkLabel="all projects" />
       <ProjectRows items={featuredProjects} titleLevel="h3" />
-    </section>
-
-    <section class="section" aria-labelledby="blog-heading">
-      <SectionHead id="blog-heading" title="blog" href="/blog.html" linkLabel="all posts" />
-      <PostRows titleLevel="h3" />
     </section>
 
     <section class="section" aria-labelledby="elsewhere-heading">

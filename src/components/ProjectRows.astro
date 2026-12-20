@@ -1,16 +1,13 @@
 ---
 import ArrowUpRight from "./ArrowUpRight.astro";
-import { projects as allProjects, type Project } from "../data/projects";
+import type { Project } from "../data/projects";
 
 interface Props {
-  items?: Project[];
-  showTags?: boolean;
-  /** Heading level for project names. Use h3 under a section h2 (home), h2 under the page h1 (projects page). */
-  titleLevel?: "h2" | "h3";
+  items: readonly Project[];
+  titleLevel: "h2" | "h3";
 }
 
-const { items = allProjects, showTags = false, titleLevel = "h3" } = Astro.props;
-const Title = titleLevel;
+const { items, titleLevel: Title } = Astro.props;
 
 const externalAttrs = (href: string) =>
   href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
@@ -19,14 +16,13 @@ const externalAttrs = (href: string) =>
   {items.map((project) => (
     <article class="card">
       <a class="card-main" href={project.href} {...externalAttrs(project.href)}>
-        <span class="card-text">
+        <div class="card-text">
           <Title class="card-title">{project.name}</Title>
           <span class="card-meta">{project.meta}</span>
           <span class="card-desc">{project.description}</span>
-        </span>
+        </div>
         <ArrowUpRight className="card-arrow" />
       </a>
-      {showTags && <p class="tag-row" aria-label="Technologies">{project.tags.map((tag) => <span class="tag">{tag}</span>)}</p>}
       {project.links && (
         <p class="card-links">
           {project.links.map((link) => <a href={link.href} {...externalAttrs(link.href)}>{link.label} <span aria-hidden="true">↗</span></a>)}

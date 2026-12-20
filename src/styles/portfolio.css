@@ -132,7 +132,7 @@ a:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--bg), 0 0 0 3px var(
 main { flex: 1; }
 
 /* ---- hero ---- */
-.hero { margin-bottom: 4rem; }
+.hero { margin-bottom: 3rem; }
 .hero h1 {
   margin: 0 0 1rem;
   color: var(--text);
@@ -222,7 +222,7 @@ main { flex: 1; }
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem;
+  padding: 0.75rem 1rem;
   margin-inline: -1rem;
   border-radius: 0.5rem;
 }
@@ -259,23 +259,11 @@ main { flex: 1; }
 .card:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
 .card-links {
   display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
-  margin: 0; padding: 0 0 1rem;
+  margin: 0; padding: 0 0 0.5rem;
   font-size: 0.875rem;
 }
 .card-links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 .card-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
-
-.tag-row {
-  display: flex; flex-wrap: wrap; gap: 0.375rem;
-  margin: 0; padding: 0.75rem 0 0;
-  font-size: 0.75rem;
-}
-.tag {
-  padding: 0.125rem 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--muted);
-}
 
 /* ---- elsewhere / contact ---- */
 .elsewhere-links {
@@ -411,7 +399,6 @@ main { flex: 1; }
   .site-backdrop::after { background: rgb(0 0 0 / 80%); }
   .page { padding-top: 1.5rem; }
   .site-header { margin-bottom: 2.5rem; }
-  .hero { margin-bottom: 3rem; }
   .section { padding-top: 2rem; }
   /* Stack the contact value under its label so long values never break mid-word. */
   .contact-row { flex-wrap: wrap; row-gap: 0.25rem; }
@@ -422,6 +409,7 @@ main { flex: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

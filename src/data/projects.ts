@@ -6,92 +6,89 @@ export interface ProjectLink {
 export interface Project {
   name: string;
   href: string;
-  /** Short role/category line shown under the project name. */
   meta: string;
   description: string;
-  tags: string[];
   links?: ProjectLink[];
-  /** Shown in the featured section on the home page. */
-  featured?: boolean;
 }
 
 export const projects: Project[] = [
   {
-    name: "Osmium Android",
-    href: "https://github.com/sajadxdp0/osmium-android",
-    meta: "creator · android browser",
-    description:
-      "an android browser i've been building for a while now. rust handles the browser logic, GeckoView renders the pages, and the ui is all material 3 expressive. no account, no feed, just a browser.",
-    tags: ["rust", "kotlin", "gecko view", "android"],
-    links: [
-      { label: "Latest release", href: "https://github.com/sajadxdp0/osmium-android/releases/latest" },
-    ],
-    featured: true,
-  },
-  {
-    name: "neuDB",
-    href: "https://github.com/sajadxdp0/neudb",
-    meta: "creator · embedded database",
-    description:
-      "a tiny embedded database for python. your tables are just json files you can actually read with cat, writes happen atomically, and it searches both text and vectors.",
-    tags: ["python"],
-    featured: true,
-  },
-  {
-    name: "Keepsake",
-    href: "https://github.com/sajadxdp0/keepsake",
-    meta: "creator · image editor",
-    description:
-      "a little image editor that runs in your browser. drop in a photo, put a name on it in whatever style you like, then download a full size png. your original file never gets changed.",
-    tags: ["typescript", "astro", "react"],
-    links: [{ label: "Live site", href: "https://buildathon-keepsake.vercel.app" }],
-    featured: true,
-  },
-  {
     name: "Tuxport",
     href: "https://github.com/sajadxdp0/tuxport",
-    meta: "creator · linux terminal for android",
+    meta: "linux terminal",
     description:
-      "a proper linux terminal right on your android phone. alpine linux is bundled inside the app, so there is no rooting and no setup. you open it and start typing.",
-    tags: ["rust", "android", "alpine linux"],
+      "Runs bundled Alpine Linux on ARM64 devices with Android 11 or newer. No root required.",
     links: [
-      { label: "Latest release", href: "https://github.com/sajadxdp0/tuxport/releases/latest" },
+      { label: "APK release", href: "https://github.com/sajadxdp0/tuxport/releases/latest" },
+      { label: "Screenshots", href: "https://github.com/sajadxdp0/tuxport#screenshots" },
     ],
-    featured: true,
   },
   {
     name: "HookFlow",
     href: "https://github.com/sajadxdp0/hookflow",
-    meta: "creator · webhook delivery",
+    meta: "webhook delivery",
     description:
-      "webhook delivery for apps that cannot afford to lose an event. it saves everything to the database first, then sends signed payloads with retries, and anything that keeps failing ends up in a dead letter queue you can replay.",
-    tags: ["python", "fastapi", "postgresql", "redis"],
+      "Saves each event before acknowledging it. Workers retry from the database; Redis only wakes them up.",
+    links: [
+      { label: "Delivery design", href: "https://github.com/sajadxdp0/hookflow/blob/main/docs/architecture.md" },
+    ],
   },
   {
     name: "Lexora",
     href: "https://github.com/sajadxdp0/lexora-ai",
-    meta: "creator · document q&a",
+    meta: "document q&a",
     description:
-      "upload your documents and ask questions about them. you get an answer with the sources it used right next to it, and everything is kept separate per user.",
-    tags: ["python", "fastapi", "faiss", "openai"],
+      "Answers questions about uploaded documents and cites the passages it used. Each user has a separate search index.",
+    links: [
+      { label: "Retrieval eval", href: "https://github.com/sajadxdp0/lexora-ai/blob/main/EVAL.md" },
+    ],
+  },
+  {
+    name: "neuDB",
+    href: "https://github.com/sajadxdp0/neudb",
+    meta: "embedded database",
+    description:
+      "A Python store with plain JSON tables, atomic writes, and local text and vector search.",
+    links: [
+      { label: "Wheel and source", href: "https://github.com/sajadxdp0/neudb/releases/latest" },
+    ],
+  },
+  {
+    name: "Osmium Android",
+    href: "https://github.com/sajadxdp0/osmium-android",
+    meta: "android browser",
+    description:
+      "GeckoView renders pages, Rust handles browser state, and Jetpack Compose draws the interface. No account or sync.",
+    links: [
+      { label: "APKs", href: "https://github.com/sajadxdp0/osmium-android/releases/latest" },
+    ],
+  },
+  {
+    name: "Keepsake",
+    href: "https://github.com/sajadxdp0/keepsake",
+    meta: "image editor",
+    description:
+      "Adds text to a photo and exports a full-resolution PNG. The image never leaves the browser.",
+    links: [{ label: "Open editor", href: "https://buildathon-keepsake.vercel.app" }],
   },
   {
     name: "EsenceLab",
     href: "https://github.com/sajadxdp0/esencelab",
-    meta: "creator · hiring platform",
+    meta: "hiring platform",
     description:
-      "a hiring platform built as three small services. it reads pdf resumes, scores how well people match a job, and hands recruiters a shortlist with the reasons spelled out.",
-    tags: ["next.js", "express", "fastapi", "postgresql"],
+      "Parses PDF résumés and ranks matches for recruiter shortlists using skill overlap and text similarity.",
     links: [{ label: "Live site", href: "https://esencelab.vercel.app" }],
   },
   {
     name: "CredLens AI",
     href: "https://github.com/sajadxdp0/credlens-ai",
-    meta: "creator · credit-risk platform",
+    meta: "credit memo prototype",
     description:
-      "a credit memo assistant for loan officers. it scores an applicant with a calibrated model, pulls the relevant sections of the lender's credit policy, and drafts a memo where every citation points at a real passage. the officer still makes the call; the agent just does the paperwork.",
-    tags: ["python", "fastapi", "scikit-learn", "rag"],
+      "Drafts memos with citations to credit policy. The scoring model is trained on synthetic loan data.",
+    links: [
+      { label: "Model card", href: "https://github.com/sajadxdp0/credlens-ai/blob/main/reports/MODEL_CARD.md" },
+    ],
   },
 ];
 
-export const featuredProjects = projects.filter((project) => project.featured);
+export const featuredProjects = projects.slice(0, 3);
