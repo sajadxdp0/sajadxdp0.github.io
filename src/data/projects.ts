@@ -17,9 +17,9 @@ export const projects: Project[] = [
     href: "https://github.com/sajadxdp0/lexora-ai",
     meta: "document q&a",
     description:
-      "Answers questions about uploaded documents and cites the passages it used. Each user has a separate search index.",
+      "Celery workers parse and embed uploads. Queries use a per-user FAISS index and return answers with citations.",
     links: [
-      { label: "Retrieval eval", href: "https://github.com/sajadxdp0/lexora-ai/blob/main/EVAL.md" },
+      { label: "Retrieval smoke test", href: "https://github.com/sajadxdp0/lexora-ai/blob/main/EVAL.md" },
     ],
   },
   {
@@ -27,7 +27,7 @@ export const projects: Project[] = [
     href: "https://github.com/sajadxdp0/hookflow",
     meta: "webhook delivery",
     description:
-      "Saves each event before acknowledging it. Workers retry from the database; Redis only wakes them up.",
+      "Commits webhook events and deliveries before returning HTTP 201. Workers poll the database; Redis is a wake-up hint.",
     links: [
       { label: "Delivery design", href: "https://github.com/sajadxdp0/hookflow/blob/main/docs/architecture.md" },
     ],
