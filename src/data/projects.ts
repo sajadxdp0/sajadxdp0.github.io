@@ -13,14 +13,13 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: "Tuxport",
-    href: "https://github.com/sajadxdp0/tuxport",
-    meta: "linux terminal",
+    name: "Lexora",
+    href: "https://github.com/sajadxdp0/lexora-ai",
+    meta: "document q&a",
     description:
-      "Runs bundled Alpine Linux on ARM64 devices with Android 11 or newer. No root required.",
+      "Answers questions about uploaded documents and cites the passages it used. Each user has a separate search index.",
     links: [
-      { label: "APK release", href: "https://github.com/sajadxdp0/tuxport/releases/latest" },
-      { label: "Screenshots", href: "https://github.com/sajadxdp0/tuxport#screenshots" },
+      { label: "Retrieval eval", href: "https://github.com/sajadxdp0/lexora-ai/blob/main/EVAL.md" },
     ],
   },
   {
@@ -34,13 +33,24 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "Lexora",
-    href: "https://github.com/sajadxdp0/lexora-ai",
-    meta: "document q&a",
+    name: "Tuxport",
+    href: "https://github.com/sajadxdp0/tuxport",
+    meta: "linux terminal",
     description:
-      "Answers questions about uploaded documents and cites the passages it used. Each user has a separate search index.",
+      "Runs bundled Alpine Linux on ARM64 devices with Android 11 or newer. No root required.",
     links: [
-      { label: "Retrieval eval", href: "https://github.com/sajadxdp0/lexora-ai/blob/main/EVAL.md" },
+      { label: "APK release", href: "https://github.com/sajadxdp0/tuxport/releases/latest" },
+      { label: "Screenshots", href: "https://github.com/sajadxdp0/tuxport#screenshots" },
+    ],
+  },
+  {
+    name: "CredLens AI",
+    href: "https://github.com/sajadxdp0/credlens-ai",
+    meta: "credit memo prototype",
+    description:
+      "Drafts memos with citations to credit policy. The scoring model is trained on synthetic loan data.",
+    links: [
+      { label: "Model card", href: "https://github.com/sajadxdp0/credlens-ai/blob/main/reports/MODEL_CARD.md" },
     ],
   },
   {
@@ -78,16 +88,6 @@ export const projects: Project[] = [
     description:
       "Parses PDF résumés and ranks matches for recruiter shortlists using skill overlap and text similarity.",
     links: [{ label: "Live site", href: "https://esencelab.vercel.app" }],
-  },
-  {
-    name: "CredLens AI",
-    href: "https://github.com/sajadxdp0/credlens-ai",
-    meta: "credit memo prototype",
-    description:
-      "Drafts memos with citations to credit policy. The scoring model is trained on synthetic loan data.",
-    links: [
-      { label: "Model card", href: "https://github.com/sajadxdp0/credlens-ai/blob/main/reports/MODEL_CARD.md" },
-    ],
   },
 ];
 
