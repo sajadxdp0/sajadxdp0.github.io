@@ -1,0 +1,64 @@
+<div class="orbit">
+  <input type="checkbox" aria-label="Pause animation" />
+  <img src="/knot.webp" alt="" width="880" height="720" />
+  <svg aria-hidden="true" viewBox="0 0 540 450">
+    <g fill="#eee6e1">
+      <path d="M64 84h2v2h-2zM211 52h2v2h-2zM483 156h2v2h-2zM90 292h2v2h-2zM199 395h2v2h-2zM428 328h2v2h-2zM373 88h2v2h-2zM36 206h2v2h-2z"/>
+      <path d="M142 132l1 4 4 1-4 1-1 4-1-4-4-1 4-1zM469 257l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+    </g>
+    <g fill="#ff6378">
+      <path d="M52 153h3v3h-3zM347 30h2v2h-2zM150 355h3v3h-3zM308 405h2v2h-2zM494 317h2v2h-2zM392 194h2v2h-2z"/>
+      <path d="M423 99l1 5 5 1-5 1-1 5-1-5-5-1 5-1zM68 338l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .orbit {
+    position: relative;
+    width: min(100%, 62svh, 34rem);
+    aspect-ratio: 6 / 5;
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+  }
+  img { width: 80%; }
+  svg { position: absolute; inset: 0; width: 100%; pointer-events: none; }
+  g { opacity: .65; }
+  input {
+    appearance: none;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    cursor: pointer;
+    color: var(--muted);
+    background: transparent;
+    display: grid;
+    place-items: center;
+  }
+  input::before { content: ''; width: 5px; height: 12px; border-inline: 3px solid; }
+  input:checked::before { width: 0; height: 0; border: 7px solid transparent; border-left: 11px solid; }
+  input:hover { color: var(--red); }
+  @media (prefers-reduced-motion: no-preference) {
+    img { animation: float 12s ease-in-out infinite, spin 60s linear infinite; }
+    g { animation: drift 16s ease-in-out infinite alternate; }
+    g + g { animation-duration: 10s; animation-direction: alternate-reverse; }
+    input:checked ~ img, input:checked ~ svg g { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) { input { display: none; } }
+  @media (max-width: 50rem) { .orbit { width: min(100%, 42svh, 24rem); } }
+  @keyframes spin { to { rotate: 1turn; } }
+  @keyframes float {
+    0%, 100% { transform: perspective(900px) translate3d(-2%, 3%, -24px) rotateX(-12deg) rotateY(14deg); }
+    50% { transform: perspective(900px) translate3d(2%, -4%, 20px) rotateX(13deg) rotateY(-17deg); }
+  }
+  @keyframes drift {
+    from { transform: translate(-12px, 12px); opacity: .35; }
+    to { transform: translate(12px, -12px); opacity: .85; }
+  }
+</style>

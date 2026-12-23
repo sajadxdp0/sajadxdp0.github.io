@@ -4,8 +4,8 @@ Personal portfolio at <https://sajadxdp0.github.io/>. Built with Astro and deplo
 
 ## Site
 
-- `src/pages/index.astro`: home page with an introduction, selected work, and elsewhere links
-- `src/pages/projects.astro`: full project list at `/projects.html`, with the featured work first
+- `src/pages/index.astro`: introduction and floating point-cloud knot, with pause and reduced-motion support
+- `src/pages/projects.astro`: full project list at `/projects.html`
 - `src/pages/blog.astro`: blog index at `/blog.html`
 - `src/pages/blog/neurosymbolic-ai-in-military-systems.astro`: seminar blog post on neurosymbolic AI in military systems
 - `src/pages/contact.astro`: email, GitHub, and X

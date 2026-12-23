@@ -40,12 +40,12 @@ const ogImage = new URL("/og.png", site).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sajad, AI engineer" />
+    <meta property="og:image:alt" content="Sajad, software and AI engineer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Sajad, AI engineer" />
+    <meta name="twitter:image:alt" content="Sajad, software and AI engineer" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
   </head>
@@ -63,7 +63,7 @@ const ogImage = new URL("/og.png", site).href;
       <slot />
       <footer class="site-footer">
         <p>&copy; <time datetime={currentYear}>{currentYear}</time> abdulla sajad</p>
-        <a href="#main">back to top ↑</a>
+        {page !== "about" && page !== "contact" && <a href="#main">back to top ↑</a>}
       </footer>
     </div>
   </body>

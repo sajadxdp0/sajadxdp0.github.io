@@ -28,6 +28,3 @@ const x: Social = {
 
 /** Contact page order: email, github, x. */
 export const socials: Social[] = [email, github, x];
-
-/** Home page elsewhere order: email, x.com, github. */
-export const elsewhereLinks: Social[] = [email, x, github];

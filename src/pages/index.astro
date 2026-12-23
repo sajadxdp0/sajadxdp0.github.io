@@ -1,32 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ProjectRows from "../components/ProjectRows.astro";
-import SectionHead from "../components/SectionHead.astro";
-import ElsewhereLinks from "../components/ElsewhereLinks.astro";
-import { featuredProjects } from "../data/projects";
+import Orbit from "../components/Orbit.astro";
 ---
 <BaseLayout
-  title="Sajad · AI Engineer"
-  description="Sajad builds AI systems and the software around them: data pipelines, APIs, and evaluations."
+  title="Sajad · Software & AI Engineer"
+  description="Sajad is a software engineer focused on backend systems, developer tools, and applied AI."
   page="about"
   canonical="https://sajadxdp0.github.io/"
 >
-  <main id="main" tabindex="-1">
-    <header class="hero">
-      <div>
-        <h1><img src="/sajad.svg" width="296" height="72" alt="Sajad" /></h1>
-        <p><mark>AI engineer</mark></p>
-        <p>I build AI systems. I write the software around the models: <a href="/projects.html#lexora">data pipelines</a>, <a href="/projects.html#hookflow">APIs</a>, and evals.</p>
-        <ElsewhereLinks />
-      </div>
-      <img class="knot" src="/knot.webp" alt="" width="880" height="720" />
-    </header>
-
-    <section class="section" aria-labelledby="projects-heading">
-      <SectionHead id="projects-heading" title="selected work" href="/projects.html" linkLabel="all projects" />
-      <ProjectRows items={featuredProjects} titleLevel="h3" />
-    </section>
-
-
+  <main id="main" tabindex="-1" class="hero">
+    <div>
+      <h1><img src="/sajad.svg" width="296" height="72" alt="Sajad" /></h1>
+      <p><mark>Software &amp; AI engineer</mark></p>
+      <p>I build backend systems, developer tools, and apps that put AI to work.</p>
+    </div>
+    <Orbit />
   </main>
 </BaseLayout>

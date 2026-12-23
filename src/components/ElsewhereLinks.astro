@@ -1,8 +1,0 @@
----
-import { elsewhereLinks } from "../data/socials";
----
-<div class="elsewhere-links">
-  {elsewhereLinks.map((social) => (
-    <a href={social.href} {...(social.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{social.label} <span aria-hidden="true">↗</span></a>
-  ))}
-</div>
