@@ -1,30 +1,5 @@
-export interface Social {
-  label: string;
-  value: string;
-  href: string;
-  external: boolean;
-}
-
-const email: Social = {
-  label: "email",
-  value: "abdullasajad01@gmail.com",
-  href: "mailto:abdullasajad01@gmail.com",
-  external: false,
-};
-
-const github: Social = {
-  label: "github",
-  value: "@sajadxdp0",
-  href: "https://github.com/sajadxdp0",
-  external: true,
-};
-
-const x: Social = {
-  label: "x.com",
-  value: "@sajadxdp",
-  href: "https://x.com/sajadxdp",
-  external: true,
-};
-
-/** Contact page order: email, github, x. */
-export const socials: Social[] = [email, github, x];
+export const socials = [
+  { label: "Email", icon: "email", href: "mailto:abdullasajad01@gmail.com", external: false },
+  { label: "GitHub", icon: "github", href: "https://github.com/sajadxdp0", external: true },
+  { label: "X", icon: "x.com", href: "https://x.com/sajadxdp", external: true },
+];

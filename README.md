@@ -4,11 +4,11 @@ Personal portfolio at <https://sajadxdp0.github.io/>. Built with Astro and deplo
 
 ## Site
 
-- `src/pages/index.astro`: introduction and floating point-cloud knot, with pause and reduced-motion support
+- `src/pages/index.astro`: introduction and floating point-cloud knot with reduced-motion support
 - `src/pages/projects.astro`: full project list at `/projects.html`
 - `src/pages/blog.astro`: blog index at `/blog.html`
 - `src/pages/blog/neurosymbolic-ai-in-military-systems.astro`: seminar blog post on neurosymbolic AI in military systems
-- `src/pages/contact.astro`: email, GitHub, and X
+- `src/pages/contact.astro`: icon-only links for email, GitHub, and X
 - `src/pages/404.astro`: not-found page
 
 Project data lives in `src/data/projects.ts`, blog post metadata in `src/data/posts.ts`, and contact/social links in `src/data/socials.ts`. Shared building blocks live in `src/components/`. The site pairs a pixel wordmark and point-cloud illustration with a dark monospace layout inspired by [Blood](https://blood-lang.org/). Only the home page uses JavaScript, to render the rotating 3D knot. With reduced motion or JavaScript disabled, the knot stays still.

@@ -1,5 +1,4 @@
 const canvas = document.querySelector('.orbit canvas');
-const pause = document.querySelector('.orbit input');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const { sin, cos, hypot, PI } = Math;
 
@@ -105,7 +104,7 @@ function tick(now) {
 function update() {
   cancelAnimationFrame(request);
   if (reduced.matches) canvas.hidden = true;
-  if (reduced.matches || pause.checked || !visible || document.hidden) return;
+  if (reduced.matches || !visible || document.hidden) return;
   if (!render) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -115,7 +114,6 @@ function update() {
   request = requestAnimationFrame(tick);
 }
 
-pause.addEventListener('change', update);
 reduced.addEventListener('change', update);
 document.addEventListener('visibilitychange', update);
 new IntersectionObserver(([entry]) => {

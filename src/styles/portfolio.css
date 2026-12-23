@@ -34,7 +34,7 @@ mark { font-size: .9em; font-weight: bold; padding: .04em .3em; white-space: now
 .skip-link { position: absolute; top: -6rem; background: var(--ground); padding: .5rem; }
 .skip-link:focus { top: .5rem; left: .5rem; }
 .page { width: min(88%, 68rem); min-height: 100svh; margin: auto; display: flex; flex-direction: column; }
-.site-header, .site-footer, .contact-row {
+.site-header, .site-footer {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
 .site-header { padding: 1.8rem 0; }
@@ -44,7 +44,7 @@ mark { font-size: .9em; font-weight: bold; padding: .04em .3em; white-space: now
 .site-footer { margin-top: auto; padding: 1.6rem 0; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
 .site-footer a { color: inherit; }
 main { padding-bottom: clamp(5rem, 10vw, 9rem); }
-.hero, .contact {
+.hero {
   flex: 1;
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -56,22 +56,28 @@ main { padding-bottom: clamp(5rem, 10vw, 9rem); }
 .hero p { max-width: 40ch; text-wrap: pretty; }
 .hero p + p { color: var(--muted); margin-top: .8rem; }
 .article-kicker { font-size: .95rem; letter-spacing: .09em; text-transform: uppercase; }
-.card, .note-row, .contact-row { border-top: 1px solid var(--line); padding: 1.25rem 0; color: var(--muted); font-size: .9rem; }
+.card, .note-row { border-top: 1px solid var(--line); padding: 1.25rem 0; color: var(--muted); font-size: .9rem; }
 .card, .note-row { display: grid; grid-template-columns: 14rem 1fr auto; align-items: baseline; gap: .5rem 1.5rem; }
-.card-title, .note-row :is(h2,h3), .contact-row h2 { font-size: 1rem; color: var(--ink); }
+.card-title, .note-row :is(h2,h3) { font-size: 1rem; color: var(--ink); }
 .card-title a { color: inherit; }
 .card-title svg { color: var(--red); margin-left: .45em; }
-.card-title a:hover, .note-row:hover :is(h2,h3), .contact-row:hover h2, .card:target .card-title { color: var(--red); }
+.card-title a:hover, .note-row:hover :is(h2,h3), .card:target .card-title { color: var(--red); }
 .card-links, .card-meta, .note-row time { font-size: .8rem; }
 .card-meta { display: block; font-weight: 400; color: var(--muted); }
 .card-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .note-row { grid-template-columns: 1fr auto; }
 .note-row p { grid-column: 1 / -1; max-width: 72ch; }
-.contact .page-head { padding: 0; }
-.contact-row:last-child { border-bottom: 1px solid var(--line); }
-.contact-row svg { color: var(--red); }
-.contact-icon { flex: none; }
-.contact-value { margin-left: auto; overflow-wrap: anywhere; }
+.contact {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 5vw, 3rem);
+  padding: 2rem 0;
+}
+.contact h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.contact a { padding: .75rem; }
+.contact a:is(:hover, :focus-visible) { box-shadow: inset 0 -2px var(--red); }
 .page-head, .not-found, .article-header { padding: clamp(3rem, 7vw, 6rem) 0 3rem; }
 h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; letter-spacing: -.05em; text-wrap: balance; }
 .page-head h1, .not-found h1 { color: var(--red); margin-bottom: 1rem; }
@@ -92,7 +98,7 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; letter-spacing: -.05em
 
 @media (max-width: 50rem) {
   .page { width: 90%; }
-  .hero, .contact { grid-template-columns: 1fr; gap: 2rem; align-content: center; }
+  .hero { grid-template-columns: 1fr; gap: 2rem; align-content: center; }
   .hero h1 img { width: min(72%, 15rem); }
   .hero h1 { margin-bottom: 1.5rem; }
   .card, .page-head + .section .card { grid-template-columns: 1fr; gap: .4rem; }
@@ -104,9 +110,5 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; letter-spacing: -.05em
   .site-footer { font-size: .73rem; }
   .hero p { font-size: .92rem; }
   .note-row { grid-template-columns: 1fr; }
-  .contact-row { display: grid; grid-template-columns: auto 1fr auto; gap: 0 .85rem; }
-  .contact-icon, .contact-row svg { grid-row: 1 / 3; }
-  .contact-row svg { grid-column: 3; }
-  .contact-value { grid-row: 2; margin: 0; font-size: .8rem; }
   .article-main h1 { font-size: 7.5vw; }
 }

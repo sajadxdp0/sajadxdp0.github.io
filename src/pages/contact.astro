@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ArrowUpRight from "../components/ArrowUpRight.astro";
 import { socials } from "../data/socials";
 ---
 <BaseLayout
@@ -10,26 +9,11 @@ import { socials } from "../data/socials";
   canonical="https://sajadxdp0.github.io/contact.html"
 >
   <main id="main" tabindex="-1" class="contact">
-    <header class="page-head">
-      <h1>contact</h1>
-      <p>email is the fastest way to reach me.</p>
-    </header>
-
-    <section class="section" aria-label="Contact">
-      <div class="contact-rows">
-        {socials.map((social) => (
-          <a
-            class="contact-row"
-            href={social.href}
-            {...(social.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
-            <img class="contact-icon" src={`/icons/${social.label}.svg`} width="24" height="24" alt="" />
-            <h2>{social.label === "x.com" ? "X" : social.label}</h2>
-            <span class="contact-value">{social.value}</span>
-            <ArrowUpRight className="card-arrow" />
-          </a>
-        ))}
-      </div>
-    </section>
+    <h1>Contact</h1>
+    {socials.map(({ label, icon, href, external }) => (
+      <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        <img src={`/icons/${icon}.svg`} width="36" height="36" alt={label} />
+      </a>
+    ))}
   </main>
 </BaseLayout>
