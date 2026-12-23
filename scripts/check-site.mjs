@@ -63,7 +63,7 @@ for (const [file, html] of htmlByPath) {
   if (duplicateIds.length) failures.push(`${relative}: duplicate IDs: ${duplicateIds.join(", ")}`);
   const scripts = html.match(/<script\b[^>]*>/gi) ?? [];
   if (relative === "index.html") {
-    if (scripts.length !== 1 || !scripts[0].includes('src="/orbit.js"')) {
+    if (scripts.length !== 1 || !/\ssrc="\/_astro\/orbit\.[\w-]+\.js"/.test(scripts[0])) {
       failures.push("index.html: expected only the 3D knot renderer");
     }
   } else if (scripts.length) {

@@ -1,3 +1,6 @@
+---
+import orbitUrl from "../scripts/orbit.js?url&no-inline";
+---
 <div class="orbit">
   <img src="/knot.webp" alt="" width="880" height="720" />
   <canvas aria-hidden="true" width="800" height="800" hidden></canvas>
@@ -12,7 +15,7 @@
     </g>
   </svg>
 </div>
-<script is:inline type="module" src="/orbit.js"></script>
+<script is:inline type="module" src={orbitUrl}></script>
 
 <style>
   .orbit {
