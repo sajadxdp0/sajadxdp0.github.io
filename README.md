@@ -11,7 +11,7 @@ Personal portfolio at <https://sajadxdp0.github.io/>. Built with Astro and deplo
 - `src/pages/contact.astro`: email, GitHub, and X
 - `src/pages/404.astro`: not-found page
 
-Project data lives in `src/data/projects.ts`, blog post metadata in `src/data/posts.ts`, and contact/social links in `src/data/socials.ts`. Shared building blocks live in `src/components/`. The site pairs a pixel wordmark and point-cloud illustration with a dark monospace layout inspired by [Blood](https://blood-lang.org/). It ships no client-side JavaScript.
+Project data lives in `src/data/projects.ts`, blog post metadata in `src/data/posts.ts`, and contact/social links in `src/data/socials.ts`. Shared building blocks live in `src/components/`. The site pairs a pixel wordmark and point-cloud illustration with a dark monospace layout inspired by [Blood](https://blood-lang.org/). Only the home page uses JavaScript, to render the rotating 3D knot. With reduced motion or JavaScript disabled, the knot stays still.
 
 ## Contact
 

@@ -61,7 +61,14 @@ for (const [file, html] of htmlByPath) {
   if (ogUrl !== canonical) failures.push(`${relative}: og:url must match canonical`);
   if (twitterCard !== "summary_large_image") failures.push(`${relative}: missing Twitter card metadata`);
   if (duplicateIds.length) failures.push(`${relative}: duplicate IDs: ${duplicateIds.join(", ")}`);
-  if (/<script\b/i.test(html)) failures.push(`${relative}: unexpected client-side script`);
+  const scripts = html.match(/<script\b[^>]*>/gi) ?? [];
+  if (relative === "index.html") {
+    if (scripts.length !== 1 || !scripts[0].includes('src="/orbit.js"')) {
+      failures.push("index.html: expected only the 3D knot renderer");
+    }
+  } else if (scripts.length) {
+    failures.push(`${relative}: unexpected client-side script`);
+  }
   if (!/<html lang="en">/.test(html)) failures.push(`${relative}: missing document language`);
 
   const expectedPath = relative === "index.html" ? "/" : `/${relative}`;
