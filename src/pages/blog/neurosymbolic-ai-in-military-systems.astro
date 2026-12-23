@@ -34,7 +34,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <section aria-labelledby="how-heading">
         <h2 id="how-heading">How a neurosymbolic system actually works</h2>
         <p>The cleanest way to think about it is as a loop with five stages. Hagos and Rawat describe this cycle well in their 2024 paper in IEEE Transactions on Artificial Intelligence, which became the backbone of my seminar.</p>
-        <ul class="prose-list">
+        <ul>
           <li><strong>Representation learning.</strong> A neural network turns raw input, like imagery or sensor streams, into useful features. This is the part neural nets are genuinely great at.</li>
           <li><strong>Symbolic grounding.</strong> Those features get converted into things a human can name and argue about. Objects, locations, movements, tracks. Neural soup becomes symbols.</li>
           <li><strong>Symbolic reasoning.</strong> Rules and logic operate over those symbols. This is where doctrine enters the picture: rules of engagement, known patterns of hostile behavior, constraints on what actions are allowed.</li>
@@ -47,7 +47,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <section aria-labelledby="where-heading">
         <h2 id="where-heading">Where it fits in military systems</h2>
         <p>The most realistic near term uses are decision support, not fully autonomous weapons. A few areas come up again and again in the research:</p>
-        <ul class="prose-list">
+        <ul>
           <li><strong>Intelligence analysis.</strong> Complex events on a battlefield are rarely single moments. They are sequences: a vehicle stops, people disembark, something gets carried somewhere. US Army researchers have built neurosymbolic architectures for exactly this, detecting complex events from sensor streams with far less labelled training data than a pure deep learning approach needs, because the symbolic layer carries part of the knowledge.</li>
           <li><strong>Command and control.</strong> The OODA loop (observe, orient, decide, act) is a natural fit. Neural components help make sense of overwhelming incoming data, while symbolic reasoning connects that picture to commander intent, available forces, and constraints. NATO work on neuro-symbolic modelling for operational decision support makes a similar argument: expert knowledge decides what matters, the network processes the volume.</li>
           <li><strong>Logistics and maintenance.</strong> Predicting which vehicle or aircraft will fail, and rerouting supplies around a disrupted route, benefits from learned patterns plus hard constraints like capacity, distance, and priority rules.</li>
@@ -67,7 +67,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <section aria-labelledby="hard-heading">
         <h2 id="hard-heading">The hard problems nobody has solved yet</h2>
         <p>Preparing this seminar taught me that the honest answer to “does it work?” is “partly, in labs.” The open problems are real:</p>
-        <ul class="prose-list">
+        <ul>
           <li><strong>The knowledge bottleneck.</strong> Somebody still has to encode expert knowledge as rules, and experts disagree, get tired, or cannot articulate what they know intuitively.</li>
           <li><strong>Verification.</strong> A neural network plus a rule engine is harder to test than either alone. Emergent behavior between the two layers is very hard to guarantee, and testing frameworks for hybrid systems are still catching up.</li>
           <li><strong>Novel situations.</strong> Rules cover what has been anticipated. The battlefield specializes in what has not. A system must know when it is out of its depth and hand control back, which is its own research problem.</li>
@@ -89,7 +89,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <li>Hagos, D. H. and Rawat, D. B. (2024). Neuro-Symbolic AI for Military Applications. <em>IEEE Transactions on Artificial Intelligence</em>, 5(12), 6012-6026. <a href="https://arxiv.org/abs/2408.09224" target="_blank" rel="noopener noreferrer">arXiv:2408.09224</a> · <a href="https://doi.org/10.1109/TAI.2024.3444746" target="_blank" rel="noopener noreferrer">doi:10.1109/TAI.2024.3444746</a></li>
           <li>Sheth, A., Roy, K. and Gaur, M. (2023). Neurosymbolic Artificial Intelligence (Why, What, and How). <em>IEEE Intelligent Systems</em>, 38(3), 56-62. <a href="https://arxiv.org/abs/2305.00813" target="_blank" rel="noopener noreferrer">arXiv:2305.00813</a> · <a href="https://doi.org/10.1109/MIS.2023.3268724" target="_blank" rel="noopener noreferrer">doi:10.1109/MIS.2023.3268724</a></li>
           <li>Gaur, M. and Sheth, A. (2024). Building Trustworthy Neurosymbolic AI Systems: Consistency, Reliability, Explainability, and Safety. <em>AI Magazine</em>, 45(1), 139-155. <a href="https://arxiv.org/abs/2312.06798" target="_blank" rel="noopener noreferrer">arXiv:2312.06798</a> · <a href="https://doi.org/10.1002/aaai.12149" target="_blank" rel="noopener noreferrer">doi:10.1002/aaai.12149</a></li>
-          <li>DARPA. Assured Neuro-Symbolic Learning and Reasoning (ANSR) program. <a href="https://www.darpa.mil/program/assured-neuro-symbolic-learning-and-reasoning" target="_blank" rel="noopener noreferrer">darpa.mil</a></li>
+          <li>DARPA. Assured Neuro-Symbolic Learning and Reasoning (ANSR) program. <a href="https://www.darpa.mil/research/programs/assured-neuro-symbolic-learning-and-reasoning" target="_blank" rel="noopener noreferrer">darpa.mil</a></li>
           <li>United States Army (2020). AI research helps Soldiers navigate complex situations. <a href="https://www.army.mil/article/240917/ai_research_helps_soldiers_navigate_complex_situations" target="_blank" rel="noopener noreferrer">army.mil</a></li>
           <li>Schubert, J. et al. (2018). Artificial Intelligence for Decision Support in Command and Control Systems. FOI, Swedish Defence Research Agency. <a href="https://foi.se/download/18.41db20b3168815026e010/1548412090368/Artificial-intelligence-decision_FOI-S--5904--SE.pdf" target="_blank" rel="noopener noreferrer">FOI report (PDF)</a></li>
           <li>Voogd, J. et al. (2018). Neuro-Symbolic Modelling for Operational Decision Support. NATO STO. <a href="https://publications.sto.nato.int/publications/STO%20Meeting%20Proceedings/STO-MP-MSG-159/MP-MSG-159-03P.pdf" target="_blank" rel="noopener noreferrer">NATO paper (PDF)</a></li>

@@ -54,4 +54,4 @@ npm run check
 npm run preview
 ```
 
-`npm run check` validates built metadata, internal links, sitemap coverage, CSS assets, and copied public files. GitHub Actions runs it before deploying `dist/` to GitHub Pages when changes reach `main`.
+`npm run typecheck` checks Astro templates, TypeScript, and the JavaScript renderer. `npm run check` runs those checks and validates built metadata, internal links, sitemap coverage, CSS assets, and copied public files. GitHub Actions runs it before deploying `dist/` to GitHub Pages when changes reach `main`.

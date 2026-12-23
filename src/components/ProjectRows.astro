@@ -1,18 +1,12 @@
 ---
 import ArrowUpRight from "./ArrowUpRight.astro";
-import type { Project } from "../data/projects";
-
-interface Props {
-  items: readonly Project[];
-}
-
-const { items } = Astro.props;
+import { projects } from "../data/projects";
 
 const externalAttrs = (href: string) =>
   href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 ---
 <div class="card-list">
-  {items.map((project) => (
+  {projects.map((project) => (
     <article class="card" id={project.name.toLowerCase().replaceAll(" ", "-")}>
       <h2 class="card-title">
         <a href={project.href} {...externalAttrs(project.href)}>{project.name}<ArrowUpRight /></a>

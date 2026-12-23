@@ -2,8 +2,7 @@
 import orbitUrl from "../scripts/orbit.js?url&no-inline";
 ---
 <div class="orbit">
-  <img src="/knot.webp" alt="" width="880" height="720" />
-  <canvas aria-hidden="true" width="800" height="800" hidden></canvas>
+  <canvas aria-hidden="true" width="800" height="800"></canvas>
   <svg aria-hidden="true" viewBox="0 0 540 450">
     <g fill="#eee6e1">
       <path d="M64 84h2v2h-2zM211 52h2v2h-2zM483 156h2v2h-2zM90 292h2v2h-2zM199 395h2v2h-2zM428 328h2v2h-2zM373 88h2v2h-2zM36 206h2v2h-2z"/>
@@ -27,9 +26,11 @@ import orbitUrl from "../scripts/orbit.js?url&no-inline";
     place-items: center;
     isolation: isolate;
   }
-  img { width: 80%; }
   canvas { position: absolute; width: 83%; height: auto; }
-  .orbit:has(canvas:not([hidden])) img { visibility: hidden; }
+  canvas.static { background: url('/knot.webp') center / contain no-repeat; }
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
+    .orbit { background: url('/knot.webp') center / 80% auto no-repeat; }
+  }
   svg { position: absolute; inset: 0; width: 100%; pointer-events: none; }
   g { opacity: .65; }
   @media (prefers-reduced-motion: no-preference) {

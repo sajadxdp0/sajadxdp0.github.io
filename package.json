@@ -9,10 +9,24 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "check": "node scripts/check-site.mjs",
+    "typecheck": "astro check && tsc --noEmit",
+    "check": "npm run typecheck && node scripts/check-site.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
     "astro": "7.4.13"
+  },
+  "overrides": {
+    "@astrojs/check": {
+      "@astrojs/language-server": "~2.16.16"
+    },
+    "svgo@4.1.0": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.9",
+    "typescript": "~5.9.3"
   }
 }

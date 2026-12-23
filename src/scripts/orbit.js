@@ -1,4 +1,3 @@
-const canvas = document.querySelector('.orbit canvas');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const { sin, cos, hypot, PI } = Math;
 
@@ -8,6 +7,12 @@ function trefoil() {
   const rings = 300, sides = 48;
   const points = new Float32Array(rings * sides * 6);
   let i = 0;
+  const cosines = new Float32Array(sides), sines = new Float32Array(sides);
+  for (let s = 0; s < sides; s++) {
+    const a = 2 * PI * s / sides;
+    cosines[s] = cos(a);
+    sines[s] = sin(a);
+  }
   for (let r = 0; r < rings; r++) {
     const t = 2 * PI * r / rings;
     const x = sin(t) + 2 * sin(2*t), y = cos(t) - 2 * cos(2*t), z = -sin(3*t);
@@ -17,10 +22,9 @@ function trefoil() {
     const ux = dy / xy, uy = -dx / xy;
     const vx = -dz * uy / length, vy = dz * ux / length, vz = -xy / length;
     for (let s = 0; s < sides; s++) {
-      const a = 2 * PI * s / sides;
-      const nx = ux * cos(a) + vx * sin(a);
-      const ny = uy * cos(a) + vy * sin(a);
-      const nz = vz * sin(a);
+      const nx = ux * cosines[s] + vx * sines[s];
+      const ny = uy * cosines[s] + vy * sines[s];
+      const nz = vz * sines[s];
       points[i++] = x + .66 * nx;
       points[i++] = y + .66 * ny;
       points[i++] = z + .66 * nz;
@@ -32,8 +36,9 @@ function trefoil() {
   return points;
 }
 
+/** @param {CanvasRenderingContext2D} ctx */
 function renderer(ctx) {
-  const size = canvas.width;
+  const size = ctx.canvas.width;
   const model = trefoil();
   const projected = new Float32Array(model.length / 6 * 4);
   const frame = ctx.createImageData(size, size);
@@ -42,6 +47,7 @@ function renderer(ctx) {
   const stride = Math.ceil(size / 8);
   const depth = new Float32Array(stride * stride);
 
+  /** @param {number} time */
   return function render(time) {
     const yaw = time * .32, pitch = .42 + .45 * sin(time * .43);
     const cy = cos(yaw), sy = sin(yaw), cx = cos(pitch), sx = sin(pitch);
@@ -72,10 +78,12 @@ function renderer(ctx) {
       if (depth[(y >> 3) * stride + (x >> 3)] - z > .35) continue;
       const light = Math.max(.12, Math.min(1, projected[i+3]));
       const radius = 1.75 + .13 * z;
+      const left = Math.ceil(x - radius), right = x + radius;
       // Soft dot edges keep subpixel movement smooth on high-density screens.
-      for (let py = Math.floor(y)-2; py <= y+2; py++) {
-        for (let px = Math.floor(x)-2; px <= x+2; px++) {
-          const coverage = radius * radius - (px-x)**2 - (py-y)**2;
+      for (let py = Math.ceil(y - radius); py <= y + radius; py++) {
+        const span = radius * radius - (py - y) ** 2;
+        for (let px = left; px <= right; px++) {
+          const coverage = span - (px - x) ** 2;
           if (coverage <= 0) continue;
           const offset = (py * size + px) * 4;
           pixels[offset] = 255;
@@ -86,37 +94,50 @@ function renderer(ctx) {
       }
     }
     ctx.putImageData(frame, 0, 0);
-    canvas.hidden = false;
   };
 }
 
-let render, request, previous, elapsed = 0, visible = false;
-function tick(now) {
-  const dt = now - previous;
-  if (dt >= 1000 / 30 - 1) {
-    elapsed += Math.min(dt, 100) / 1000;
-    previous = now;
-    render(elapsed);
+/** @param {HTMLCanvasElement} canvas */
+function animate(canvas) {
+  /** @type {ReturnType<typeof renderer> | undefined} */
+  let render;
+  let request = 0, previous = 0, elapsed = 0, visible = false;
+
+  /** @param {number} now */
+  function tick(now) {
+    if (!render) return;
+    const dt = now - previous;
+    if (dt >= 1000 / 30 - 1) {
+      elapsed += Math.min(dt, 100) / 1000;
+      previous = now;
+      render(elapsed);
+    }
+    request = requestAnimationFrame(tick);
   }
-  request = requestAnimationFrame(tick);
+
+  function update() {
+    cancelAnimationFrame(request);
+    canvas.hidden = reduced.matches;
+    if (reduced.matches || !visible || document.hidden) return;
+    if (!render) {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        canvas.classList.add('static');
+        return;
+      }
+      render = renderer(ctx);
+    }
+    previous = performance.now();
+    request = requestAnimationFrame(tick);
+  }
+
+  reduced.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(canvas);
 }
 
-function update() {
-  cancelAnimationFrame(request);
-  if (reduced.matches) canvas.hidden = true;
-  if (reduced.matches || !visible || document.hidden) return;
-  if (!render) {
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    render = renderer(ctx);
-  }
-  previous = performance.now();
-  request = requestAnimationFrame(tick);
-}
-
-reduced.addEventListener('change', update);
-document.addEventListener('visibilitychange', update);
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  update();
-}).observe(canvas.parentElement);
+const canvas = document.querySelector('.orbit canvas');
+if (canvas instanceof HTMLCanvasElement) animate(canvas);

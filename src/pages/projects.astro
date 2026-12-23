@@ -1,7 +1,6 @@
 ---
 import ProjectRows from "../components/ProjectRows.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { projects } from "../data/projects";
 ---
 <BaseLayout
   title="Projects · Sajad"
@@ -14,7 +13,7 @@ import { projects } from "../data/projects";
       <h1>projects</h1>
     </header>
     <section class="section" aria-label="All projects">
-      <ProjectRows items={projects} />
+      <ProjectRows />
     </section>
   </main>
 </BaseLayout>

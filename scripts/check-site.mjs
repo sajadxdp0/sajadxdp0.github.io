@@ -17,12 +17,11 @@ function walk(directory) {
   });
 }
 
-function localPathFromUrl(value) {
-  const url = new URL(value, `${expectedOrigin}/`);
+function localPathFromUrl(value, base = "/") {
+  const url = new URL(value, new URL(base, expectedOrigin));
   if (url.origin !== expectedOrigin) return null;
-  if (url.pathname === "/") return join(root, "index.html");
-  if (url.pathname.endsWith("/")) return null;
-  return join(root, decodeURIComponent(url.pathname));
+  const path = decodeURIComponent(url.pathname);
+  return join(root, path, path.endsWith("/") ? "index.html" : "");
 }
 
 function idsIn(html) {
@@ -32,11 +31,13 @@ function idsIn(html) {
 const files = walk(root);
 const htmlFiles = files.filter((file) => file.endsWith(".html"));
 const htmlByPath = new Map(htmlFiles.map((file) => [file, readFileSync(file, "utf8")]));
+const idsByPath = new Map();
+for (const [file, html] of htmlByPath) idsByPath.set(file, idsIn(html));
 const indexablePaths = new Set();
 
 for (const [file, html] of htmlByPath) {
   const relative = file.slice(root.length + 1);
-  const ids = idsIn(html);
+  const ids = idsByPath.get(file);
   const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
   const h1Count = (html.match(/<h1\b/g) || []).length;
   const mainCount = (html.match(/<main\b/g) || []).length;
@@ -77,39 +78,42 @@ for (const [file, html] of htmlByPath) {
   }
   if (!noindex && canonicalUrl) indexablePaths.add(canonicalUrl.pathname);
 
-  const refs = [
-    ...[...html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)].map((match) => match[1]),
-  ].flatMap((value) => value.split(",").map((part) => part.trim().split(/\s+/)[0]));
+  const refs = new Set([...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((match) => match[1]));
+  for (const [, srcset] of html.matchAll(/\ssrcset="([^"]+)"/g)) {
+    for (const candidate of srcset.split(",")) refs.add(candidate.trim().split(/\s+/)[0]);
+  }
+  for (const [, image] of html.matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]+)"/g)) {
+    refs.add(image);
+  }
 
-  for (const ref of new Set(refs)) {
-    if (!ref || ref.startsWith("mailto:") || ref.startsWith("tel:")) continue;
-
-    const targetPath = ref.startsWith("#") ? file : localPathFromUrl(ref);
+  for (const [, css] of html.matchAll(/<style\b[^>]*>(.*?)<\/style>/gs)) {
+    checkCssAssets(css, relative);
+  }
+  for (const ref of refs) {
+    const targetPath = localPathFromUrl(ref, expectedPath);
     if (!targetPath) continue;
     if (!existsSync(targetPath)) {
       failures.push(`${relative}: missing local target ${ref}`);
       continue;
     }
 
-    const hash = new URL(ref, `${expectedOrigin}/`).hash.slice(1);
-    if (hash && targetPath.endsWith(".html")) {
-      const targetHtml = readFileSync(targetPath, "utf8");
-      if (!idsIn(targetHtml).includes(hash)) failures.push(`${relative}: missing fragment #${hash} in ${ref}`);
+    const hash = decodeURIComponent(new URL(ref, expectedOrigin).hash.slice(1));
+    if (hash && idsByPath.has(targetPath) && !idsByPath.get(targetPath).includes(hash)) {
+      failures.push(`${relative}: missing fragment #${hash} in ${ref}`);
     }
   }
 }
 
-const missingCssAssets = [];
 for (const file of files.filter((path) => path.endsWith(".css"))) {
-  const css = readFileSync(file, "utf8");
-  for (const match of css.matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)) {
-    const targetPath = localPathFromUrl(match[1]);
-    if (targetPath && !existsSync(targetPath)) {
-      missingCssAssets.push(`${file.slice(root.length + 1)}: ${match[1]}`);
-    }
+  checkCssAssets(readFileSync(file, "utf8"), file.slice(root.length + 1));
+}
+
+function checkCssAssets(css, relative) {
+  for (const [, ref] of css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+    const targetPath = localPathFromUrl(ref, `/${relative}`);
+    if (targetPath && !existsSync(targetPath)) failures.push(`${relative}: missing CSS asset ${ref}`);
   }
 }
-failures.push(...missingCssAssets.map((message) => `missing CSS asset ${message}`));
 
 const sitemapPath = join(root, "sitemap.xml");
 if (!existsSync(sitemapPath)) {
