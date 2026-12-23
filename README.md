@@ -11,7 +11,7 @@ Personal portfolio at <https://sajadxdp0.github.io/>. Built with Astro and deplo
 - `src/pages/contact.astro`: email, GitHub, and X
 - `src/pages/404.astro`: not-found page
 
-Project data lives in `src/data/projects.ts`, blog post metadata in `src/data/posts.ts`, and contact/social links in `src/data/socials.ts`. Shared building blocks live in `src/components/` (`ProjectRows`, `PostRows`, `SectionHead`, `ElsewhereLinks`, `ArrowUpRight`). The layout follows the nexxel.dev reference (bracket-key navigation, a large name hero, `*` section headers with an orange accent, and hover project cards) adapted to Sajad's own projects and links. There is no work-history section because none was claimed. The site still ships no client-side JavaScript.
+Project data lives in `src/data/projects.ts`, blog post metadata in `src/data/posts.ts`, and contact/social links in `src/data/socials.ts`. Shared building blocks live in `src/components/`. The site pairs a pixel wordmark and point-cloud illustration with a dark monospace layout inspired by [Blood](https://blood-lang.org/). It ships no client-side JavaScript.
 
 ## Contact
 
@@ -19,21 +19,11 @@ Project data lives in `src/data/projects.ts`, blog post metadata in `src/data/po
 - GitHub: <https://github.com/sajadxdp0>
 - X: <https://x.com/sajadxdp>
 
-## Cloud Drift backdrop
-
-The site uses the Cloud Drift scene from [Handsher/ascii-wallpapers](https://github.com/Handsher/ascii-wallpapers), vendored under `public/wallpapers/` with its MIT license. Responsive static AVIF/WebP frames keep the backdrop smooth on mobile and desktop without the CPU cost of the animated SVG. There is no client-side wallpaper picker.
-
-The Claude Code plugin is installed at project scope through `.claude/settings.json`. Install it again with:
-
-```bash
-npx claudepluginhub handsher/ascii-wallpapers --plugin ascii-wallpapers
-```
-
 ## Claude Code backdrop plugin
 
 `claude-mods/night-sky/` is a Claude Code mod that sets a named `night-sky` backdrop at session start and draws it at the `Backdrop` render site.
 
-The mod requires Claude Code 2.1.323 or later and renders in Claude Code Desktop or mobile. The terminal does not render backdrops. This mod does not control the public website; the website's background is the `.site-backdrop` CSS layer.
+The mod requires Claude Code 2.1.323 or later and renders in Claude Code Desktop or mobile. The terminal does not render backdrops. This mod does not control the public website.
 
 To install it for this repository:
 

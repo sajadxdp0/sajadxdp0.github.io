@@ -13,8 +13,9 @@ const Title = titleLevel;
 <div class="note-list">
   {items.map((post) => (
     <a class="note-row" href={post.href}>
-      <span class="note-date"><time datetime={post.dateISO}>{post.date}</time></span>
-      <Title class="note-title">{post.title.toLowerCase()}</Title>
+      <Title>{post.title} →</Title>
+      <time datetime={post.dateISO}>{post.date}</time>
+      {titleLevel === "h2" && <p>{post.description}</p>}
     </a>
   ))}
 </div>

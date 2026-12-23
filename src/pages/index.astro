@@ -13,9 +13,13 @@ import { featuredProjects } from "../data/projects";
 >
   <main id="main" tabindex="-1">
     <header class="hero">
-      <h1>sajad</h1>
-      <p class="hero-sub">AI engineer</p>
-      <p class="hero-body">I build AI systems. I write the software around the models: data pipelines, APIs, and evals.</p>
+      <div>
+        <h1><img src="/sajad.svg" width="296" height="72" alt="Sajad" /></h1>
+        <p><mark>AI engineer</mark></p>
+        <p>I build AI systems. I write the software around the models: <a href="/projects.html#lexora">data pipelines</a>, <a href="/projects.html#hookflow">APIs</a>, and evals.</p>
+        <ElsewhereLinks />
+      </div>
+      <img class="knot" src="/knot.webp" alt="" width="880" height="720" />
     </header>
 
     <section class="section" aria-labelledby="projects-heading">
@@ -23,9 +27,6 @@ import { featuredProjects } from "../data/projects";
       <ProjectRows items={featuredProjects} titleLevel="h3" />
     </section>
 
-    <section class="section" aria-labelledby="elsewhere-heading">
-      <h2 id="elsewhere-heading"><span class="accent-star" aria-hidden="true">*</span>elsewhere</h2>
-      <ElsewhereLinks />
-    </section>
+
   </main>
 </BaseLayout>
