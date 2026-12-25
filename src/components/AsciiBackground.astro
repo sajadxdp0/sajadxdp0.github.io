@@ -1,15 +1,22 @@
 ---
-// A sparse band of characters along a sine curve, rendered once at build time.
-const rows = Array.from({ length: 38 }, (_, y) => {
-  return Array.from({ length: 56 }, (_, x) => {
-    const center = 18 + 8 * Math.sin(x / 10) + 2 * Math.sin(x / 5);
-    const d = Math.abs(y - center) / (5 + 2 * Math.cos(x / 6));
-    if (d > 1 || (x + y) % 2) return ' ';
-    return '.:+=+'[Math.floor((1 - d) * 4)];
-  }).join('').trimEnd();
-}).join('\n');
+// Each column starts at a different phase so the ripple travels across the band.
+const columns = Array.from({ length: 56 }, (_, x) => {
+  const center = 18 + 8 * Math.sin(x / 10) + 2 * Math.sin(x / 5);
+  const width = 5 + 2 * Math.cos(x / 6);
+  const top = Math.ceil(center - width);
+  const chars = [];
+  for (let y = top; y <= center + width; y++) {
+    const d = Math.abs(y - center) / width;
+    chars.push((x + y) % 2 ? ' ' : '.:+=+'[Math.floor((1 - d) * 4)]);
+  }
+  return { text: chars.join('\n'), style: { marginTop: `${top}lh`, animationDelay: `${(x - 56) * .4}s` } };
+});
 ---
-<div class="ascii" aria-hidden="true"><pre>{rows}</pre><pre>{rows}</pre></div>
+<div class="ascii" aria-hidden="true">
+  {[0, 1].map(() => (
+    <pre>{columns.map(({ text, style }) => <span style={style}>{text}</span>)}</pre>
+  ))}
+</div>
 
 <style>
   .ascii {
@@ -27,10 +34,20 @@ const rows = Array.from({ length: 38 }, (_, y) => {
     position: absolute;
     margin: 0;
     font: 12px/13px monospace;
+    display: flex;
+    align-items: flex-start;
+    height: 38lh;
     letter-spacing: 2px;
     inset: 4% auto auto -5rem;
   }
   pre + pre { inset: auto -5rem 3% auto; transform: rotate(180deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    span { animation: ripple 22s ease-in-out infinite; }
+    @keyframes ripple {
+      0%, 100% { transform: translateY(-.8rem); }
+      50% { transform: translateY(.8rem); }
+    }
+  }
   @media (max-width: 52rem) {
     .ascii {
       position: absolute;
