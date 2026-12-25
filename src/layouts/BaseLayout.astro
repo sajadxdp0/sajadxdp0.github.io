@@ -1,4 +1,7 @@
 ---
+import "@fontsource-variable/geist";
+import AsciiBackground from "../components/AsciiBackground.astro";
+import theme from "../scripts/theme.js?raw";
 import "../styles/portfolio.css";
 interface Props {
   title: string;
@@ -12,10 +15,9 @@ const { title, description, page, canonical, noindex = false } = Astro.props;
 const currentYear = String(new Date().getFullYear());
 const isArticle = Astro.url.pathname.startsWith("/blog/");
 const navItems = [
-  { label: "home", href: "/", page: "about" },
-  { label: "projects", href: "/projects.html", page: "projects" },
-  { label: "blog", href: "/blog.html", page: "blog" },
-  { label: "contact", href: "/contact.html", page: "contact" },
+  { label: "Projects", href: "/projects.html", page: "projects" },
+  { label: "Writing", href: "/blog.html", page: "blog" },
+  { label: "Contact", href: "/contact.html", page: "contact" },
 ] as const;
 const site = Astro.site ?? new URL("https://sajadxdp0.github.io");
 const ogImage = new URL("/og.png", site).href;
@@ -25,13 +27,13 @@ const ogImage = new URL("/og.png", site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0e0e0f" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#faf8f3" />
+    <script is:inline set:html={theme}></script>
     <meta name="description" content={description} />
     <meta name="author" content="Abdulla Sajad" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/assets/fonts/jbmnf-regular.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content={isArticle ? "article" : "website"} />
     <meta property="og:site_name" content="Sajad" />
     <meta property="og:url" content={canonical} />
@@ -40,30 +42,37 @@ const ogImage = new URL("/og.png", site).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sajad, software and AI engineer" />
+    <meta property="og:image:alt" content="Abdulla Sajad, AI Engineer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Sajad, software and AI engineer" />
+    <meta name="twitter:image:alt" content="Abdulla Sajad, AI Engineer" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
+    <AsciiBackground />
     <div class="page">
       <header class="site-header">
-        <a class="brand" href="/" aria-label="Sajad home"><img src="/favicon.svg" width="32" height="32" alt="" /></a>
+        <a class="brand" href="/" aria-label="Abdulla Sajad, home" aria-current={page === "about" ? "page" : undefined}>Sajad<span>.</span></a>
         <nav class="site-nav" aria-label="Primary">
           {navItems.map((item) => (
             <a href={item.href} aria-current={page === item.page ? (isArticle ? "location" : "page") : undefined}>{item.label}</a>
           ))}
+          <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="moon" d="M21 13a9 9 0 1 1-10-10 7.6 7.6 0 0 0 10 10Z"/>
+              <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            </svg>
+          </button>
         </nav>
       </header>
       <slot />
       <footer class="site-footer">
-        <p>&copy; <time datetime={currentYear}>{currentYear}</time> abdulla sajad</p>
-        {page !== "about" && page !== "contact" && <a href="#top">back to top ↑</a>}
+        <p>&copy; <time datetime={currentYear}>{currentYear}</time> Abdulla Sajad</p>
+        {page !== "about" && page !== "contact" && <a href="#top">Back to top ↑</a>}
       </footer>
     </div>
   </body>

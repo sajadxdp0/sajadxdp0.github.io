@@ -1,13 +1,15 @@
 ---
 import { posts } from "../data/posts";
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const Title = compact ? "h3" : "h2";
 ---
 <div class="note-list">
-  {posts.map((post) => (
+  {(compact ? posts.slice(0, 3) : posts).map((post) => (
     <a class="note-row" href={post.href}>
-      <h2>{post.title}</h2>
+      <Title>{post.title}<span aria-hidden="true">→</span></Title>
       <time datetime={post.dateISO}>{post.date}</time>
-      <p>{post.description}</p>
-      <span aria-hidden="true">→</span>
+      {!compact && <p>{post.description}</p>}
     </a>
   ))}
 </div>

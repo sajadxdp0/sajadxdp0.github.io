@@ -1,0 +1,45 @@
+---
+// A sparse band of characters along a sine curve, rendered once at build time.
+const rows = Array.from({ length: 38 }, (_, y) => {
+  return Array.from({ length: 56 }, (_, x) => {
+    const center = 18 + 8 * Math.sin(x / 10) + 2 * Math.sin(x / 5);
+    const d = Math.abs(y - center) / (5 + 2 * Math.cos(x / 6));
+    if (d > 1 || (x + y) % 2) return ' ';
+    return '.:+=+'[Math.floor((1 - d) * 4)];
+  }).join('').trimEnd();
+}).join('\n');
+---
+<div class="ascii" aria-hidden="true"><pre>{rows}</pre><pre>{rows}</pre></div>
+
+<style>
+  .ascii {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+    color: #000;
+    opacity: .28;
+    mask-image: linear-gradient(to right, black, transparent calc(50% - 21rem), transparent calc(50% + 21rem), black);
+  }
+  :global(.dark) .ascii { color: var(--subtle); }
+  pre {
+    position: absolute;
+    margin: 0;
+    font: 12px/13px monospace;
+    letter-spacing: 2px;
+    inset: 4% auto auto -5rem;
+  }
+  pre + pre { inset: auto -5rem 3% auto; transform: rotate(180deg); }
+  @media (max-width: 52rem) {
+    .ascii {
+      position: absolute;
+      height: 7rem;
+      mask-image: linear-gradient(transparent 45%, black 72%, transparent);
+      opacity: .19;
+    }
+    pre { top: -10rem; left: 30%; }
+    pre + pre { display: none; }
+  }
+  @media (forced-colors: active), print { .ascii { display: none; } }
+</style>

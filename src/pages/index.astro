@@ -1,19 +1,49 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Orbit from "../components/Orbit.astro";
+import PostRows from "../components/PostRows.astro";
+import Activity from "../components/Activity.astro";
 ---
 <BaseLayout
-  title="Sajad · Software & AI Engineer"
-  description="Sajad is a software engineer focused on backend systems, developer tools, and applied AI."
+  title="Abdulla Sajad · AI Engineer"
+  description="Abdulla Sajad is an AI engineer who builds AI applications, backend systems, and developer tools."
   page="about"
   canonical="https://sajadxdp0.github.io/"
 >
-  <main id="main" tabindex="-1" class="hero">
-    <div>
-      <h1><img src="/sajad.svg" width="296" height="72" alt="Sajad" /></h1>
-      <p><mark>Software &amp; AI engineer</mark></p>
-      <p>I build backend systems, developer tools, and apps that put AI to work.</p>
+  <main id="main" tabindex="-1" class="home">
+    <header class="identity">
+      <img src="/portrait.webp" alt="" width="68" height="68" />
+      <div>
+        <h1>Abdulla Sajad</h1>
+        <p>AI Engineer</p>
+      </div>
+    </header>
+    <div class="intro">
+      <p>Hi, I’m Sajad. I build applications with AI and the backend systems that run them. I also enjoy making small tools for things I do every day.</p>
+      <p>You can see <a href="/projects.html">what I’ve built</a> or <a href="/contact.html">get in touch</a>.</p>
     </div>
-    <Orbit />
+
+    <section class="focus">
+      <h2>What I work on</h2>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c0 7 2 9 8 9-6 0-8 2-8 9 0-7-2-9-8-9 6 0 8-2 8-9Zm9-1v6m-3-3h6"/></svg>
+          Applied AI <span>Retrieval, evaluation &amp; search</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/></svg>
+          Backend systems <span>APIs, databases &amp; queues</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>
+          Developer tools <span>Terminals &amp; local storage</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Latest writing</h2>
+      <PostRows compact />
+    </section>
+    <Activity />
   </main>
 </BaseLayout>

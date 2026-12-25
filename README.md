@@ -4,14 +4,16 @@ Personal portfolio at <https://sajadxdp0.github.io/>. Built with Astro and deplo
 
 ## Site
 
-- `src/pages/index.astro`: introduction and floating point-cloud knot with reduced-motion support
+- `src/pages/index.astro`: introduction, areas of work, latest writing, and GitHub activity
 - `src/pages/projects.astro`: full project list at `/projects.html`
 - `src/pages/blog.astro`: blog index at `/blog.html`
 - `src/pages/blog/neurosymbolic-ai-in-military-systems.astro`: seminar blog post on neurosymbolic AI in military systems
 - `src/pages/contact.astro`: icon-only links for email, GitHub, and X
 - `src/pages/404.astro`: not-found page
 
-Project data lives in `src/data/projects.ts`, blog post metadata in `src/data/posts.ts`, and contact/social links in `src/data/socials.ts`. Shared building blocks live in `src/components/`. The site pairs a pixel wordmark and point-cloud illustration with a dark monospace layout inspired by [Blood](https://blood-lang.org/). Only the home page uses JavaScript, to render the rotating 3D knot. With reduced motion or JavaScript disabled, the knot stays still.
+Project data lives in `src/data/projects.ts`, blog post metadata in `src/data/posts.ts`, and contact/social links in `src/data/socials.ts`. Shared building blocks live in `src/components/`. The portfolio uses a narrow, portrait-led layout with a light paper background and an optional dark theme. JavaScript remembers the selected theme.
+
+The activity calendar uses public GitHub contribution data at build time. The daily Pages workflow refreshes it. If GitHub is unavailable, the site builds without the calendar.
 
 ## Contact
 
@@ -40,7 +42,7 @@ claude plugin validate ./claude-mods/night-sky
 
 ## Fonts
 
-The site self-hosts Nerd Fonts-patched JetBrains Mono. Upstream attribution and the required OFL/MIT license notices are deployed from `public/assets/fonts/`.
+The site self-hosts Geist through Fontsource. Its OFL license is deployed at `/assets/fonts/Geist-OFL.txt`.
 
 ## Run and build the site
 
@@ -54,4 +56,4 @@ npm run check
 npm run preview
 ```
 
-`npm run typecheck` checks Astro templates, TypeScript, and the JavaScript renderer. `npm run check` runs those checks and validates built metadata, internal links, sitemap coverage, CSS assets, and copied public files. GitHub Actions runs it before deploying `dist/` to GitHub Pages when changes reach `main`.
+`npm run typecheck` checks Astro templates, TypeScript, and JavaScript. `npm run check` runs those checks and validates built metadata, internal links, sitemap coverage, CSS assets, and copied public files. GitHub Actions runs it before deploying `dist/` to GitHub Pages when changes reach `main`.

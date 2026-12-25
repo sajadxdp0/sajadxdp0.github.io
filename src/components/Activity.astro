@@ -1,0 +1,62 @@
+---
+import { socials } from '../data/socials';
+
+async function getActivity() {
+  const github = socials.find(s => s.icon === 'github');
+  if (!github) return;
+  const profile = new URL(github.href);
+  const endpoint = new URL(`/users${profile.pathname}/contributions`, profile);
+  try {
+    const response = await fetch(endpoint, { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const html = await response.text();
+    const days = Array.from(html.matchAll(/<td\b[^>]*data-date="([\d-]+)"[^>]*data-level="([0-4])"/g),
+      ([, date, level]) => ({ date, level: Number(level) }));
+    // GitHub returns weekday rows; the grid fills one week per column.
+    days.sort((a, b) => a.date.localeCompare(b.date));
+    const start = Date.parse(days[0]?.date);
+    if (days.length < 365 || new Date(start).getUTCDay() !== 0 ||
+        days.some(({ date }, i) => Date.parse(date) !== start + i * 86400000)) {
+      throw new Error('Incomplete contribution calendar');
+    }
+    return days;
+  } catch (error) {
+    console.warn('Omitting unavailable GitHub calendar:', error);
+  }
+}
+const days = await getActivity();
+const month = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+{days && (
+  <section aria-labelledby="activity-heading">
+    <h2 id="activity-heading">GitHub activity</h2>
+    <div class="calendar" aria-hidden="true">
+      {days.map(day => <span data-level={day.level}></span>)}
+    </div>
+    <p>
+      <span>{days.filter(day => day.level > 0).length} active days</span>
+      <span>{month.format(Date.parse(days[0].date))} – {month.format(Date.parse(days[days.length - 1].date))}</span>
+    </p>
+  </section>
+)}
+<style>
+  .calendar {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, auto);
+    grid-auto-columns: 1fr;
+    gap: clamp(1px, .28vw, 3px);
+    margin-block: 1.25rem .65rem;
+  }
+  .calendar span { aspect-ratio: 1; border-radius: 20%; }
+  [data-level='0'] { background: var(--rule); }
+  [data-level='1'] { background: #9bc8b2; }
+  [data-level='2'] { background: #60ab8c; }
+  [data-level='3'] { background: #2c846b; }
+  [data-level='4'] { background: #12594b; }
+  :global(.dark) [data-level='1'] { background: #316857; }
+  :global(.dark) [data-level='2'] { background: #49947a; }
+  :global(.dark) [data-level='3'] { background: #70c29d; }
+  :global(.dark) [data-level='4'] { background: #a3e6c1; }
+  p { display: flex; flex-wrap: wrap; gap: .25rem; justify-content: space-between; color: var(--subtle); font-size: .8125rem; }
+</style>

@@ -7,6 +7,7 @@ const root = resolve("dist");
 const publicRoot = resolve("public");
 const expectedOrigin = new URL(config.site).origin;
 const failures = [];
+const themeScript = readFileSync("src/scripts/theme.js", "utf8").trim();
 
 function walk(directory) {
   if (!existsSync(directory)) return [];
@@ -62,12 +63,10 @@ for (const [file, html] of htmlByPath) {
   if (ogUrl !== canonical) failures.push(`${relative}: og:url must match canonical`);
   if (twitterCard !== "summary_large_image") failures.push(`${relative}: missing Twitter card metadata`);
   if (duplicateIds.length) failures.push(`${relative}: duplicate IDs: ${duplicateIds.join(", ")}`);
-  const scripts = html.match(/<script\b[^>]*>/gi) ?? [];
-  if (relative === "index.html") {
-    if (scripts.length !== 1 || !/\ssrc="\/_astro\/orbit\.[\w-]+\.js"/.test(scripts[0])) {
-      failures.push("index.html: expected only the 3D knot renderer");
-    }
-  } else if (scripts.length) {
+  const theme = html.match(/<script>([\s\S]*?)<\/script>/);
+  if (theme?.[1].trim() !== themeScript) failures.push(`${relative}: missing or altered theme script`);
+  const scripts = html.replace(theme?.[0] ?? "", "").match(/<script\b[^>]*>/gi) ?? [];
+  if (scripts.length) {
     failures.push(`${relative}: unexpected client-side script`);
   }
   if (!/<html lang="en">/.test(html)) failures.push(`${relative}: missing document language`);
