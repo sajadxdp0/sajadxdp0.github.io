@@ -8,14 +8,16 @@ const externalAttrs = (href: string) =>
 <div class="card-list">
   {projects.map((project) => (
     <article class="card" id={project.name.toLowerCase().replaceAll(" ", "-")}>
-      <h2 class="card-title">
-        <a href={project.href} {...externalAttrs(project.href)}>{project.name}<ArrowUpRight /></a>
-        <span class="card-meta">{project.meta}</span>
-      </h2>
+      <header>
+        <h2 class="card-title">
+          <a href={project.href} {...externalAttrs(project.href)}>{project.name}<ArrowUpRight /></a>
+        </h2>
+        <p class="card-meta">{project.meta}</p>
+      </header>
       <p>{project.description}</p>
       {project.links && (
         <p class="card-links">
-          {project.links.map((link) => <a href={link.href} {...externalAttrs(link.href)}>{link.label} <span aria-hidden="true">↗</span></a>)}
+          {project.links.map((link) => <a href={link.href} {...externalAttrs(link.href)}>{link.label}<ArrowUpRight /></a>)}
         </p>
       )}
     </article>

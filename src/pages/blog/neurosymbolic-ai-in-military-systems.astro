@@ -34,13 +34,13 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <section aria-labelledby="how-heading">
         <h2 id="how-heading">How a neurosymbolic system actually works</h2>
         <p>The cleanest way to think about it is as a loop with five stages. Hagos and Rawat describe this cycle well in their 2024 paper in IEEE Transactions on Artificial Intelligence, which became the backbone of my seminar.</p>
-        <ul>
+        <ol class="stages">
           <li><strong>Representation learning.</strong> A neural network turns raw input, like imagery or sensor streams, into useful features. This is the part neural nets are genuinely great at.</li>
           <li><strong>Symbolic grounding.</strong> Those features get converted into things a human can name and argue about. Objects, locations, movements, tracks. Neural soup becomes symbols.</li>
           <li><strong>Symbolic reasoning.</strong> Rules and logic operate over those symbols. This is where doctrine enters the picture: rules of engagement, known patterns of hostile behavior, constraints on what actions are allowed.</li>
           <li><strong>Expert knowledge.</strong> Human experts, commanders and intelligence analysts among them, supply and correct the rules. Their judgment becomes part of the system instead of staying outside it.</li>
           <li><strong>Refined knowledge.</strong> New data flows back in, rules get updated, and the loop repeats. The system adapts without needing to be rebuilt from scratch.</li>
-        </ul>
+        </ol>
         <p>The result is a chain you can actually audit. Sensor feed, to detected object, to the rule that fired, to the recommendation on screen. Every step can be inspected, challenged, and corrected by a person. That audit trail is the whole point.</p>
       </section>
 

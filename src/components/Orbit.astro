@@ -24,7 +24,7 @@ import orbitUrl from "../scripts/orbit.js?url&no-inline";
     justify-self: center;
     display: grid;
     place-items: center;
-    isolation: isolate;
+    background: radial-gradient(ellipse closest-side, #ff38530a, transparent);
   }
   canvas { position: absolute; width: 83%; height: auto; }
   canvas.static { background: url('/knot.webp') center / contain no-repeat; }
@@ -34,12 +34,12 @@ import orbitUrl from "../scripts/orbit.js?url&no-inline";
   svg { position: absolute; inset: 0; width: 100%; pointer-events: none; }
   g { opacity: .65; }
   @media (prefers-reduced-motion: no-preference) {
-    g { animation: drift 16s ease-in-out infinite alternate; }
-    g + g { animation-duration: 10s; animation-direction: alternate-reverse; }
+    g { animation: twinkle 5s ease-in-out infinite alternate; }
+    g + g { animation-duration: 7s; animation-direction: alternate-reverse; }
   }
   @media (max-width: 50rem) { .orbit { width: min(100%, 42svh, 24rem); } }
-  @keyframes drift {
-    from { transform: translate(-12px, 12px); opacity: .35; }
-    to { transform: translate(12px, -12px); opacity: .85; }
+  @keyframes twinkle {
+    from { opacity: .35; }
+    to { opacity: .85; }
   }
 </style>

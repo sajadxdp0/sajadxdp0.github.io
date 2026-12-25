@@ -49,9 +49,9 @@ function renderer(ctx) {
 
   /** @param {number} time */
   return function render(time) {
-    const yaw = time * .32, pitch = .42 + .45 * sin(time * .43);
+    const yaw = time * .26, pitch = .42 + .38 * sin(time * .32);
     const cy = cos(yaw), sy = sin(yaw), cx = cos(pitch), sx = sin(pitch);
-    const centerY = size * (.515 + .026 * sin(time * .8));
+    let minX = size, minY = size, maxX = 0, maxY = 0;
     depth.fill(-Infinity);
     pixels.fill(0);
     let count = 0;
@@ -64,7 +64,11 @@ function renderer(ctx) {
       if (normalZ <= 0) continue;
       const scale = size * 1.68 / (14 - viewZ);
       const px = size / 2 + (x * cy + tiltedZ * sy) * scale;
-      const py = centerY + (y * cx - z * sx) * scale;
+      const py = size / 2 + (y * cx - z * sx) * scale;
+      minX = Math.min(minX, px);
+      maxX = Math.max(maxX, px);
+      minY = Math.min(minY, py);
+      maxY = Math.max(maxY, py);
       const cell = (py >> 3) * stride + (px >> 3);
       depth[cell] = Math.max(depth[cell], viewZ);
       projected[count++] = px;
@@ -73,9 +77,15 @@ function renderer(ctx) {
       projected[count++] = .22 + .62 * normalZ - .24 * (ny * cx - nz * sx) + .09 * viewZ;
     }
 
+    // Perspective shifts the silhouette of the asymmetric knot. Center its
+    // visible bounds after projection, without moving the rotation axis.
+    const offsetX = (size - 1 - minX - maxX) / 2;
+    const offsetY = (size - 1 - minY - maxY) / 2;
     for (let i = 0; i < count; i += 4) {
-      const x = projected[i], y = projected[i+1], z = projected[i+2];
-      if (depth[(y >> 3) * stride + (x >> 3)] - z > .35) continue;
+      const z = projected[i+2];
+      const cell = (projected[i+1] >> 3) * stride + (projected[i] >> 3);
+      if (depth[cell] - z > .35) continue;
+      const x = projected[i] + offsetX, y = projected[i+1] + offsetY;
       const light = Math.max(.12, Math.min(1, projected[i+3]));
       const radius = 1.75 + .13 * z;
       const left = Math.ceil(x - radius), right = x + radius;
@@ -101,15 +111,16 @@ function renderer(ctx) {
 function animate(canvas) {
   /** @type {ReturnType<typeof renderer> | undefined} */
   let render;
-  let request = 0, previous = 0, elapsed = 0, visible = false;
+  const interval = 1000 / 60;
+  let request = 0, previous = 0, nextFrame = 0, elapsed = 0, visible = false;
 
   /** @param {number} now */
   function tick(now) {
     if (!render) return;
-    const dt = now - previous;
-    if (dt >= 1000 / 30 - 1) {
-      elapsed += Math.min(dt, 100) / 1000;
+    if (now >= nextFrame - 1) {
+      elapsed += Math.min(now - previous, 100) / 1000;
       previous = now;
+      nextFrame = Math.max(nextFrame + interval, now);
       render(elapsed);
     }
     request = requestAnimationFrame(tick);
@@ -127,7 +138,7 @@ function animate(canvas) {
       }
       render = renderer(ctx);
     }
-    previous = performance.now();
+    previous = nextFrame = performance.now();
     request = requestAnimationFrame(tick);
   }
 
